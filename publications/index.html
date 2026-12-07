@@ -60,6 +60,75 @@
 
     <div class="row m-0 p-0" style="border-top: 1px solid #ddd; flex-direction: row-reverse;">
       <div class="col-sm-1 mt-2 p-0 pr-1">
+        <h3 class="bibliography-year">2026</h3>
+      </div>
+      <div class="col-sm-11 p-0">
+        <ol class="bibliography">
+          <li>
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-green darken-1 align-middle" style="width: 65px;" href="https://arxiv.org/" target="_blank">arXiv</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div id="vlmpersona2026" class="col p-0">
+                  <h5 class="title mb-0">Agreement Is Not Fidelity: Auditing VLM Personas as a Synthetic Visual Audience</h5>
+                  <div class="author">
+                    Sajjad Pakdamansavoji, <nobr><em>Amin Fadaeinejad</em></nobr>
+                  </div>
+                  <div>
+                    <p class="periodical font-italic">arXiv preprint arXiv:2611.38245, 2026.</p>
+                  </div>
+                  <div class="col p-0">
+                    <a class="badge grey waves-effect font-weight-light mr-1" data-toggle="collapse" href="#vlmpersona2026-abstract" role="button" aria-expanded="false" aria-controls="vlmpersona2026-abstract" style="font-style: normal">Abstract</a>
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://arxiv.org/abs/2611.38245" target="_blank" style="font-style: normal">arXiv</a>
+                  </div>
+                  <div class="col mt-2 p-0">
+                    <div id="vlmpersona2026-abstract" class="collapse">
+                      <div class="abstract card card-body font-weight-light mr-0 mr-sm-3 p-3">
+                        Synthetic audiences, in which one vision-language model (VLM) answers many times as viewers described by short profiles, are proposed as stand-ins for people who judge and refine images. Agreement with a human panel does not show that the personas are faithful, because calibration, the composition of the scored panel, fixed group offsets, prompt wording and selection can each produce it. We audit a frozen Qwen2-VL-7B-Instruct audience whose cards are written from real raters' recorded profiles, rating photographs and paintings from three datasets with greedy decoding, and pair each kind of agreement with a comparator that could explain it. After identical held-out calibration on human ratings, a persona-free prompt predicts each photograph's mean rating more accurately than the persona prompt. The persona prompt is more accurate on paintings, where the prompts also differ, so this gain cannot be assigned to the cards alone. Across disjoint halves of each image's raters, predicted gaps between interest-in-art groups agree with the real gaps at 0.23 (uncentered correlation), but only at 0.03 once each group pair's average gap is removed, and on EVA the predicted gaps run opposite to the real ones. Attributes remain decodable from generated comments after card words are masked (AUC 0.58 to 0.70), even where ratings invert the real gap. As an image-editing critic, the audience shows no detected gain over a fixed instruction under the loop's own scorer (0.006, 95% interval -0.020 to 0.034) at 110 extra model calls per image. Aggregate accuracy, group gaps, persona language and editing gains thus support different kinds of validity, and we summarize the comparators as a checklist for population simulations.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-green darken-1 align-middle" style="width: 65px;" href="https://arxiv.org/" target="_blank">arXiv</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div id="gaze2026" class="col p-0">
+                  <h5 class="title mb-0">Real-time Appearance-based Gaze Estimation for Open Domains</h5>
+                  <div class="author">
+                    Zhenhao Li, Zheng Liu, Seunghyun Lee, <nobr><em>Amin Fadaeinejad</em>,</nobr> Yuanhao Yu
+                  </div>
+                  <div>
+                    <p class="periodical font-italic">arXiv preprint arXiv:2603.26945, 2026.</p>
+                  </div>
+                  <div class="col p-0">
+                    <a class="badge grey waves-effect font-weight-light mr-1" data-toggle="collapse" href="#gaze2026-abstract" role="button" aria-expanded="false" aria-controls="gaze2026-abstract" style="font-style: normal">Abstract</a>
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://arxiv.org/abs/2603.26945" target="_blank" style="font-style: normal">arXiv</a>
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://github.com/liszth87/GazeTorch" target="_blank" style="font-style: normal">Code</a>
+                  </div>
+                  <div class="col mt-2 p-0">
+                    <div id="gaze2026-abstract" class="collapse">
+                      <div class="abstract card card-body font-weight-light mr-0 mr-sm-3 p-3">
+                        Appearance-based gaze estimation (AGE) has achieved remarkable performance in constrained settings, yet we reveal a significant generalization gap where existing AGE models often fail in practical, unconstrained scenarios, particularly those involving facial wearables and poor lighting conditions. We attribute this failure to two core factors: limited image diversity and inconsistent label fidelity across different datasets, especially along the pitch axis. To address these, we propose a robust AGE framework that enhances generalization without requiring additional human-annotated data. First, we expand the image manifold via an ensemble of augmentation techniques, including synthesis of eyeglasses, masks, and varied lighting. Second, to mitigate the impact of anisotropic inter-dataset label deviation, we reformulate gaze regression as a multi-task learning problem, incorporating multi-view supervised contrastive (SupCon) learning, discretized label classification, and eye-region segmentation as auxiliary objectives. To rigorously validate our approach, we curate new benchmark datasets designed to evaluate gaze robustness under challenging conditions, a dimension largely overlooked by existing evaluation protocols. Our MobileNet-based lightweight model achieves generalization performance competitive with the state-of-the-art (SOTA) UniGaze-H, while utilizing less than 1% of its parameters, enabling high-fidelity, real-time gaze tracking on mobile devices.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="row m-0 p-0" style="border-top: 1px solid #ddd; flex-direction: row-reverse;">
+      <div class="col-sm-1 mt-2 p-0 pr-1">
         <h3 class="bibliography-year">2025</h3>
       </div>
       <div class="col-sm-11 p-0">
@@ -144,6 +213,156 @@
       <div class="col-sm-12 p-0">
         <ol class="bibliography">
           <li>
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">How MiniMax H3 Works: A Technical Walkthrough</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/24-how-minimax-h3-works-a-technical-walkthrough-f5d47c74c09b" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">Do You Still Need a Checkerboard? Classical vs Learned Camera Calibration in 2026</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/23-do-you-still-need-a-checkerboard-classical-vs-learned-camera-calibration-in-2026-13045431fbc4" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">The Fridge That Watches the Door</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/the-fridge-that-watches-the-door-59179e3dd43e" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">RoPE Part 2: From 3D Video Grids to FLUX.2’s 4D Position IDs</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/22-rope-part-2-from-3d-video-grids-to-flux-2s-4d-position-ids-33b05b711554" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">Rotary Position Embedding from 1D to 2D: Derivation, Intuition, and PyTorch Code</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/21-rotary-position-embedding-from-1d-to-2d-derivation-intuition-and-pytorch-code-be76460daf06" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">How Transformers Work: Building One Module at a Time</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/20-how-transformers-work-building-one-module-at-a-time-a1e96e3e801c" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">When to Use SAM, and When Not To</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/when-to-use-sam-and-when-not-to-14374cb9c401" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">Per-Scene Optimization vs. Feed-Forward Inference: Two Ways to Reconstruct a 3D Scene</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/18-per-scene-optimization-vs-feed-forward-inference-two-ways-to-reconstruct-a-3d-scene-c1c748f5590a" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">Unlocking Fast LLM Inference: A Deep Dive into KV Caching</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/17-unlocking-fast-llm-inference-a-deep-dive-into-kv-caching-648ea1674099" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
+            <div class="row m-0 mt-3 p-0">
+              <div class="col-sm-1 p-0 abbr">
+                <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
+              </div>
+              <div class="col-sm-11 mt-2 mt-sm-0 p-0 pl-xs-0 pl-sm-4 pr-xs-0 pr-sm-2">
+                <div class="col p-0">
+                  <h5 class="title mb-0">V-JEPA 2 in Practice: Loading, Feature Extraction, and Fine-Tuning the Encoder</h5>
+                  <div class="col p-0 mt-1">
+                    <a class="badge grey waves-effect font-weight-light mr-1" href="https://medium.com/@aminfadaeinejad.edu/16-v-jepa-2-in-practice-loading-feature-extraction-and-fine-tuning-the-encoder-85aafe60fb0a" target="_blank" style="font-style: normal">Read on Medium</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li style="border-top: 1px solid #ddd;">
             <div class="row m-0 mt-3 p-0">
               <div class="col-sm-1 p-0 abbr">
                 <a class="badge font-weight-bold light-blue darken-1 align-middle" style="width: 65px;" href="https://medium.com/@aminfadaeinejad.edu" target="_blank">Medium</a>
