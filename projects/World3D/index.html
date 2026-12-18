@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-image 3D comparison</title>
+<meta name="description" content="Interactive comparison of eight feed-forward single-image 3D reconstruction models (Pi3, Pi3X, VGGT, VGGT-Omega, Depth Anything 3, MoGe, ML-Sharp, InfiniSplat) in one WebGL Gaussian-splat viewer.">
+<meta name="author" content="Amin (David) Fadaeinejad">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap">
+<script>try{const t=localStorage.getItem('w3d-theme2')||'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#1a1a1a,#e9e9e9);--mut:light-dark(#666,#a3a3a3);--rule:light-dark(#dbdbdb,#363636);--soft:light-dark(#f5f5f5,#1c1c1c);--btn:light-dark(#363636,#e9e9e9);--btnink:light-dark(#fff,#121212);--link:light-dark(#2366d1,#80aaff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link)}
+section,header{padding:clamp(28px,4vw,48px) max(16px,4vw)}
+.w{max-width:960px;margin:0 auto}
+.wide{max-width:1320px;margin:0 auto}
+header{padding-top:clamp(40px,6vw,72px);padding-bottom:8px;text-align:center;position:relative}
+#theme{position:absolute;top:16px;right:max(16px,4vw);display:inline-flex;align-items:center;gap:8px;font:14px inherit;font-family:inherit;min-height:38px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+#theme:hover{background:var(--soft)}
+#home{position:absolute;top:16px;left:max(16px,4vw);display:inline-flex;align-items:center;min-height:38px;font-size:14px;color:var(--mut);text-decoration:none}
+#home:hover{color:var(--ink)}
+.au{margin-top:14px;font-size:17px}.au a{text-decoration:none}.au a:hover{text-decoration:underline}
+#theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+h1{font-size:clamp(30px,4.2vw,44px);font-weight:700;line-height:1.12;margin:0 auto;max-width:24ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.pills a{background:var(--btn);color:var(--btnink);border-radius:999px;padding:0 20px;min-height:42px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500;font-size:15px}
+.pills a:hover{opacity:.85}
+h2{font-size:clamp(24px,2.6vw,28px);font-weight:700;text-align:center;margin:0 0 20px;line-height:1.2}
+p{margin:0 0 12px}
+.abs p{text-align:justify;hyphens:auto}
+.cap,figcaption{font-size:15px;color:var(--mut);margin-top:12px}
+.cap b,figcaption b{color:var(--ink);font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+#scenes{display:flex;gap:14px;overflow-x:auto;justify-content:safe center;padding:4px 4px 10px}
+#scenes button{flex:none;width:124px;background:none;border:0;padding:0;color:var(--mut);font:13px/1.35 inherit;font-family:inherit;cursor:pointer;text-align:center}
+#scenes img{display:block;width:124px;height:82px;object-fit:cover;border-radius:4px;outline:2px solid transparent;outline-offset:2px;opacity:.5;margin-bottom:6px;transition:opacity .15s}
+#scenes button:hover img{opacity:.8}
+#scenes button[aria-pressed=true]{color:var(--ink);font-weight:600}
+#scenes button[aria-pressed=true] img{opacity:1;outline-color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;align-items:center;margin:14px 0 18px}
+.lbl{font-size:14px;color:var(--mut);margin-right:8px}
+.seg{display:inline-flex;flex-wrap:wrap}
+.seg button{border:1px solid var(--rule);margin-left:-1px;background:var(--bg);color:var(--ink);font:14px inherit;font-family:inherit;padding:0 13px;min-height:40px;cursor:pointer;position:relative;white-space:nowrap}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}
+.seg button:last-child{border-radius:0 4px 4px 0}
+.seg button:hover{background:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn);z-index:1}
+input[type=range]{width:120px;accent-color:var(--btn);vertical-align:middle}
+#panels{display:flex;flex-wrap:wrap;gap:16px 10px;justify-content:center}
+.panel{display:flex;flex-direction:column;gap:6px}
+.panel select{align-self:center;font:600 15px inherit;font-family:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:0 8px;min-height:38px;max-width:100%}
+.view{position:relative;background:#111;border-radius:4px;overflow:hidden}
+.view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.view canvas:active{cursor:grabbing}
+.load[hidden]{display:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font-size:14px;color:#ddd;background:rgba(17,17,17,.6);pointer-events:none}
+.pc{font-size:13px;color:var(--mut);text-align:center}
+#viewer .cap{max-width:960px;margin:16px auto 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);white-space:nowrap}
+th,td{padding:6px 10px;text-align:right}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+thead th{font-weight:600;border-bottom:1px solid var(--ink);vertical-align:bottom}
+tr.mid td{border-top:1px solid var(--rule)}
+td b{font-weight:700}
+.tl{font-size:13px;color:var(--mut)}
+figure{margin:0 0 28px}
+.renders img{display:block;width:100%;min-width:900px}
+video{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:4px;background:#000}
+#vfig figcaption{text-align:center}
+@media(max-width:600px){.abs p{text-align:left}header{padding-top:68px}}
+</style>
+</head>
+<body>
+<header><a id="home" href="/projects/">&larr; Projects</a><button id="theme" type="button"></button><div class="w">
+  <h1>Comparing Feed-Forward Single-Image 3D Reconstruction</h1>
+  <p class="au"><a href="/">Amin (David) Fadaeinejad</a></p>
+  <nav class="pills"><a href="#viewer">Viewer</a><a href="#results">Results</a><a href="#renders">Renders</a></nav>
+</div></header>
+
+<section id="viewer"><div class="wide">
+  <div id="scenes" aria-label="Test images"></div>
+  <div class="ctl">
+    <span><span class="lbl">Panels</span><span class="seg" id="layout"><button data-v="2">2</button><button data-v="4">4</button><button data-v="8">8</button></span></span>
+    <span><span class="lbl">View</span><span class="seg" id="views"><button data-v="input">Input</button><button data-v="back">Pulled back</button><button data-v="swing" id="swing">Swing</button></span></span>
+    <span><span class="lbl">Colour</span><span class="seg" id="mode"><button data-v="0">RGB</button><button data-v="1">Depth</button></span></span>
+    <label><span class="lbl">Splat size</span><input id="size" type="range" min="0.4" max="3" step="0.05" value="1"></label>
+  </div>
+  <div id="panels"></div>
+  <p class="cap"><b>Figure 1.</b> Interactive comparison. All panels share one camera: drag to orbit, right-drag or shift-drag to pan, scroll to zoom, keys 1 and 2 for the preset views. Each output is rescaled to median depth 1 and seen through its own predicted intrinsics, so the Input view should reproduce the photo; differences appear once the camera moves.</p>
+</div></section>
+
+<section class="abs"><div class="w">
+  <h2>Abstract</h2>
+  <p>We run eight feed-forward models that recover 3D from a single photo on the same seven test images and look at every output with one renderer. Five predict point maps (Pi3, Pi3X, VGGT-1B, VGGT-Ω, MoGe), one predicts metric depth with intrinsics (Depth Anything 3), and two predict 3D Gaussians directly (ML-Sharp, InfiniSplat). All outputs stay in the camera frame of the input image, so they can be compared view for view without any alignment.</p>
+</div></section>
+
+<section id="results"><div class="w">
+  <h2>Results</h2>
+  <p class="cap" id="tcap" style="margin:0 0 10px"></p>
+  <div class="tw"><table>
+    <thead><tr><th>Method</th><th>Output</th><th>Scale</th><th>Proc. res.<br>(H×W)</th><th>Time<br>(s) ↓</th><th>Output file<br>(.ply, MB)</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+</div></section>
+
+<section id="renders"><div class="w renders">
+  <h2>Fixed-camera renders</h2>
+  <figure>
+    <div class="tw"><img id="grid" alt="Grid of renders from every model"></div>
+    <figcaption><b>Figure 2.</b> Every model through the same gsplat renderer and the same cameras. Rows: input view, depth, orbit −30° and +30°, up 15°, pulled back.</figcaption>
+  </figure>
+  <figure id="vfig">
+    <video id="vid" controls loop muted playsinline></video>
+    <figcaption><b>Figure 3.</b> Orbit around each model's median depth, all models in one mosaic.</figcaption>
+  </figure>
+</div></section>
+
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TW = 2048, TWB = 11;
+const VIEWS = {input:[0,0,1], back:[30,20,1.6]};
+const DEFAULTS = {2:['pi3x','ml_sharp'], 4:['pi3x','da3','ml_sharp','infinisplat']};
+
+let man, scene, panels = [], cache = new Map();
+let st = {scene:null, layout:2, sel:{}, mode:0, size:1, cam:{yaw:0,pitch:0,dist:1,piv:[0,0,1]}};
+let swing = null, dirty = true;
+
+// ---------- camera ----------
+function w2c(c){
+  const a = c.yaw*Math.PI/180, b = c.pitch*Math.PI/180, P = c.piv;
+  const C = [P[0]-c.dist*Math.sin(a)*Math.cos(b), P[1]-c.dist*Math.sin(b), P[2]-c.dist*Math.cos(a)*Math.cos(b)];
+  let f = [P[0]-C[0], P[1]-C[1], P[2]-C[2]]; const fl = Math.hypot(...f); f = f.map(v => v/fl);
+  let x = [f[2], 0, -f[0]]; const xl = Math.hypot(...x) || 1; x = x.map(v => v/xl);   // cross([0,1,0], f)
+  const y = [f[1]*x[2]-f[2]*x[1], f[2]*x[0]-f[0]*x[2], f[0]*x[1]-f[1]*x[0]];
+  const R = [x, y, f], t = R.map(r => -(r[0]*C[0]+r[1]*C[1]+r[2]*C[2]));
+  return {R, t, m: new Float32Array([x[0],y[0],f[0],0, x[1],y[1],f[1],0, x[2],y[2],f[2],0, t[0],t[1],t[2],1])};
+}
+function setView(k){
+  const [yaw,pitch,dist] = VIEWS[k];
+  st.cam = {yaw, pitch, dist, piv:[0,0,1]}; stopSwing(); dirty = true; save();
+}
+function stopSwing(){ swing = null; $('#swing').setAttribute('aria-pressed','false'); }
+
+// ---------- data ----------
+async function fetchBytes(url, total, prog){
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status + ' ' + url);
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; prog(got, total); }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts){ out.set(p, o); o += p.length; }
+  return out;
+}
+function decode(m, b){  // glTF binary written by compare/export_web.py
+  const md = m.median_depth, dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const jl = dv.getUint32(12, true), g = JSON.parse(new TextDecoder().decode(b.subarray(20, 20 + jl))), bin = 20 + jl + 8;
+  const at = g.meshes[0].primitives[0].attributes, V = k => { const a = g.accessors[at[k]], v = g.bufferViews[a.bufferView]; return [bin + (v.byteOffset || 0) + (a.byteOffset || 0), v.byteStride]; };
+  const n = g.accessors[at.POSITION].count, [k0, k1, k2] = g.nodes[0].scale, [t0, t1, t2] = g.nodes[0].translation, [l0, l1] = g.extras.lscale;
+  const [oP, sP] = V('POSITION'), [oC, sC] = V('COLOR_0'), [oS, sS] = V('_SCALE'), [oR, sR] = V('_ROTATION');
+  const H = Math.ceil(n/TW), pos = new Float32Array(3*n), kl = (l1-l0)/255;
+  const T0 = new Float32Array(TW*H*4), T1 = new Float32Array(TW*H*4), T2 = new Float32Array(TW*H), col = new Uint8Array(TW*H*4);
+  const sb = x => x > 127 ? x - 256 : x;
+  for (let i = 0; i < n; i++){
+    const o = oP + sP*i, c = oC + sC*i, so = oS + sS*i, r = oR + sR*i;
+    const x = (t0 + (b[o] | b[o+1] << 8)*k0)/md, y = (t1 + (b[o+2] | b[o+3] << 8)*k1)/md, z = (t2 + (b[o+4] | b[o+5] << 8)*k2)/md;
+    pos[3*i] = x; pos[3*i+1] = y; pos[3*i+2] = z;
+    col[4*i] = b[c]; col[4*i+1] = b[c+1]; col[4*i+2] = b[c+2]; col[4*i+3] = b[c+3];
+    const sc = [b[so], b[so+1], b[so+2]];
+    const s0 = Math.exp(l0 + sc[0]*kl)/md, s1 = Math.exp(l0 + sc[1]*kl)/md, s2 = Math.exp(l0 + sc[2]*kl)/md;
+    let qx = sb(b[r])/127, qy = sb(b[r+1])/127, qz = sb(b[r+2])/127, w = sb(b[r+3])/127;  // xyzw SNORM
+    const ql = Math.hypot(w,qx,qy,qz) || 1; w/=ql; qx/=ql; qy/=ql; qz/=ql;
+    const r00 = 1-2*(qy*qy+qz*qz), r01 = 2*(qx*qy-w*qz), r02 = 2*(qx*qz+w*qy);
+    const r10 = 2*(qx*qy+w*qz), r11 = 1-2*(qx*qx+qz*qz), r12 = 2*(qy*qz-w*qx);
+    const r20 = 2*(qx*qz-w*qy), r21 = 2*(qy*qz+w*qx), r22 = 1-2*(qx*qx+qy*qy);
+    const a0 = s0*s0, a1 = s1*s1, a2 = s2*s2;
+    const c00 = r00*r00*a0 + r01*r01*a1 + r02*r02*a2, c01 = r00*r10*a0 + r01*r11*a1 + r02*r12*a2, c02 = r00*r20*a0 + r01*r21*a1 + r02*r22*a2;
+    const c11 = r10*r10*a0 + r11*r11*a1 + r12*r12*a2, c12 = r10*r20*a0 + r11*r21*a1 + r12*r22*a2, c22 = r20*r20*a0 + r21*r21*a1 + r22*r22*a2;
+    T0[4*i] = x; T0[4*i+1] = y; T0[4*i+2] = z; T0[4*i+3] = c22;
+    T1[4*i] = c00; T1[4*i+1] = c01; T1[4*i+2] = c02; T1[4*i+3] = c11; T2[i] = c12;
+  }
+  return {n, H, pos, T0, T1, T2, col, m};
+}
+function load(m, prog){
+  const url = m.url || m.file;  // url: hosted asset; file: path next to index.html
+  if (!cache.has(url)) cache.set(url, fetchBytes(url, m.bytes, prog).then(b => decode(m, b)));
+  return cache.get(url);
+}
+
+// ---------- GL ----------
+const VS = `#version 300 es
+precision highp float; precision highp int;
+uniform highp sampler2D t0, t1, t2; uniform lowp sampler2D tc;
+uniform mat4 V; uniform vec2 F, C, VP, D; uniform float S; uniform int M;
+in vec2 cor; in uint idx;
+out vec4 vc; out vec2 vp;
+vec3 turbo(float x){ x = clamp(x, 0., 1.);
+  vec4 v4 = vec4(1., x, x*x, x*x*x); vec2 v2 = v4.zw*v4.z;
+  return vec3(dot(v4, vec4(.13572138, 4.6153926, -42.66032258, 132.13108234)) + dot(v2, vec2(-152.94239396, 59.28637943)),
+              dot(v4, vec4(.09140261, 2.19418839, 4.84296658, -14.18503333)) + dot(v2, vec2(4.27729857, 2.82956604)),
+              dot(v4, vec4(.1066733, 12.64194608, -60.58204836, 110.36276771)) + dot(v2, vec2(-89.90310912, 27.34824973))); }
+void main(){
+  ivec2 uv = ivec2(int(idx & ${TW-1}u), int(idx >> ${TWB}u));
+  vec4 a = texelFetch(t0, uv, 0), b = texelFetch(t1, uv, 0); float c12 = texelFetch(t2, uv, 0).r;
+  vec4 pc = V * vec4(a.xyz, 1.);
+  if (pc.z < .01) { gl_Position = vec4(0., 0., 2., 1.); return; }
+  mat3 Sg = mat3(b.x, b.y, b.z, b.y, b.w, c12, b.z, c12, a.w) * (S*S);
+  float iz = 1./pc.z;
+  mat3 J = mat3(F.x*iz, 0., -F.x*pc.x*iz*iz, 0., F.y*iz, -F.y*pc.y*iz*iz, 0., 0., 0.);
+  mat3 T = transpose(mat3(V)) * J;
+  mat3 c2 = transpose(T) * Sg * T;
+  float ca = c2[0][0] + .3, cb = c2[0][1], cc = c2[1][1] + .3;
+  float mid = .5*(ca+cc), rad = length(vec2(.5*(ca-cc), cb));
+  float l1 = mid + rad, l2 = max(mid - rad, .1);
+  vec2 dv = abs(cb) < 1e-12 ? (ca >= cc ? vec2(1., 0.) : vec2(0., 1.)) : normalize(vec2(cb, l1 - ca));
+  vec2 mj = min(sqrt(2.*l1), 512.) * dv, mn = min(sqrt(2.*l2), 512.) * vec2(dv.y, -dv.x);
+  vec2 px = vec2(F.x*pc.x*iz + C.x, F.y*pc.y*iz + C.y) + cor.x*mj + cor.y*mn;
+  gl_Position = vec4(px.x/VP.x*2. - 1., 1. - px.y/VP.y*2., 0., 1.);
+  vec4 col = texelFetch(tc, uv, 0);
+  vc = M == 1 ? vec4(turbo((1./max(a.z, 1e-4) - D.x)/(D.y - D.x)), col.a) : col;
+  vp = cor;
+}`;
+const FS = `#version 300 es
+precision highp float; in vec4 vc; in vec2 vp; out vec4 o;
+void main(){ float A = -dot(vp, vp); if (A < -4.) discard; o = vec4(vc.rgb, exp(A)*vc.a); }`;
+const WK = `let pos, n;
+onmessage = e => { const d = e.data; if (d.pos){ pos = d.pos; n = pos.length/3; return; }
+  const [a, b, c, t] = d.v, z = new Float32Array(n); let mn = Infinity, mx = -Infinity;
+  for (let i = 0; i < n; i++){ const v = a*pos[3*i] + b*pos[3*i+1] + c*pos[3*i+2] + t; z[i] = v; if (v < mn) mn = v; if (v > mx) mx = v; }
+  const k = 65535/((mx - mn) || 1), cnt = new Uint32Array(65536), key = new Uint16Array(n);
+  for (let i = 0; i < n; i++){ const q = ((mx - z[i])*k) | 0; key[i] = q; cnt[q]++; }
+  for (let i = 1; i < 65536; i++) cnt[i] += cnt[i-1];
+  const out = new Uint32Array(n);
+  for (let i = n-1; i >= 0; i--) out[--cnt[key[i]]] = i;
+  postMessage({idx: out, id: d.id}, [out.buffer]); };`;
+const wkURL = URL.createObjectURL(new Blob([WK], {type: 'text/javascript'}));
+
+function sh(gl, type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+
+class Panel {
+  constructor(i){
+    this.i = i;
+    this.el = document.createElement('div'); this.el.className = 'panel';
+    this.el.innerHTML = '<select aria-label="Model for panel ' + (i+1) + '"></select><div class="view"><canvas></canvas><div class="load" hidden></div></div><div class="pc"></div>';
+    this.cv = this.el.querySelector('canvas'); this.sel = this.el.querySelector('select');
+    this.cap = this.el.querySelector('.pc'); this.vw = this.el.querySelector('.view'); this.ld = this.el.querySelector('.load');
+    this.sel.id = 'm' + i;
+    this.bind();
+    this.cv.addEventListener('webglcontextlost', e => {  // GPU reset: keep the page alive and rebuild when the browser allows
+      e.preventDefault(); this.lost = true; if (this.wk) this.wk.terminate(); this.wk = null;
+      this.ld.hidden = false; this.ld.textContent = 'The graphics driver reset. Restoring…';
+    });
+    this.cv.addEventListener('webglcontextrestored', () => { this.lost = false; this.initGL(); const k = this.want; this.want = null; if (k) this.show(k); });
+    this.initGL();
+  }
+  initGL(){
+    const gl = this.gl = this.cv.getContext('webgl2', {antialias: false, alpha: false, powerPreference: 'high-performance'});
+    if (!gl){ this.ld.hidden = false; this.ld.textContent = 'This browser has WebGL2 switched off for this page, usually after a graphics driver reset. Quit and reopen the browser, then reload. The fixed-camera renders further down still work.'; return; }
+    const p = this.p = gl.createProgram();
+    gl.attachShader(p, sh(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
+    gl.useProgram(p);
+    this.u = {}; for (const k of ['t0','t1','t2','tc','V','F','C','VP','D','S','M']) this.u[k] = gl.getUniformLocation(p, k);
+    this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
+    const cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-2,-2, 2,-2, -2,2, 2,2]), gl.STATIC_DRAW);
+    const lc = gl.getAttribLocation(p, 'cor'); gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 2, gl.FLOAT, false, 0, 0);
+    this.ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.ib);
+    const li = gl.getAttribLocation(p, 'idx'); gl.enableVertexAttribArray(li); gl.vertexAttribIPointer(li, 1, gl.UNSIGNED_INT, 0, 0); gl.vertexAttribDivisor(li, 1);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.DEPTH_TEST);
+    this.tex = [0,1,2,3].map(() => gl.createTexture());
+  }
+  bind(){
+    const cv = this.cv; let sx, sy, down = false, btn = 0;
+    cv.addEventListener('contextmenu', e => e.preventDefault());
+    cv.addEventListener('pointerdown', e => { down = true; btn = (e.button === 2 || e.shiftKey) ? 2 : 0; sx = e.clientX; sy = e.clientY; cv.setPointerCapture(e.pointerId); stopSwing(); });
+    cv.addEventListener('pointerup', () => { down = false; save(); });
+    cv.addEventListener('pointermove', e => {
+      if (!down) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = e.clientX; sy = e.clientY; const c = st.cam;
+      if (btn === 2){ const {R} = w2c(c), k = c.dist*1.6/cv.clientWidth; for (let j = 0; j < 3; j++) c.piv[j] -= (R[0][j]*dx + R[1][j]*dy)*k; }
+      else { c.yaw += dx*0.3; c.pitch = Math.max(-85, Math.min(85, c.pitch + dy*0.3)); }
+      dirty = true;
+    });
+    cv.addEventListener('wheel', e => { e.preventDefault(); stopSwing(); st.cam.dist = Math.max(0.02, Math.min(10, st.cam.dist*Math.exp(e.deltaY*0.0012))); dirty = true; }, {passive: false});
+    this.sel.addEventListener('change', () => { st.sel[this.i] = this.sel.value; save(); this.show(this.sel.value); });
+  }
+  options(key){
+    this.sel.innerHTML = scene.methods.map(m => '<option value="' + esc(m.key) + '">' + esc(m.label) + '</option>').join('');
+    this.sel.value = key; this.show(key);
+  }
+  async show(key){
+    const m = scene.methods.find(x => x.key === key); if (!m) return; if (!this.gl || this.lost){ this.want = key; return; }
+    this.want = key; this.data = null; dirty = true;
+    this.cap.textContent = (m.n_full/1e6).toFixed(2) + 'M ' + (m.kind === 'gaussians' ? 'Gaussians' : 'points') + ' · ' + m.scale;
+    this.ld.hidden = false; this.ld.textContent = 'Loading…';
+    let d;
+    try { d = await load(m, (g, t) => { if (this.want === key) this.ld.textContent = 'Loading ' + (g/1e6).toFixed(1) + ' / ' + (t/1e6).toFixed(1) + ' MB'; }); }
+    catch (err) { this.ld.textContent = 'Could not load ' + (m.url || m.file); return; }
+    if (this.want !== key || this.lost) return;
+    const gl = this.gl, T = this.tex;
+    const up = (t, unit, ifmt, fmt, type, data) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, TW, d.H, 0, fmt, type, data); };
+    up(T[0], 0, gl.RGBA32F, gl.RGBA, gl.FLOAT, d.T0); up(T[1], 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, d.T1);
+    up(T[2], 2, gl.R32F, gl.RED, gl.FLOAT, d.T2); up(T[3], 3, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, d.col);
+    gl.uniform1i(this.u.t0, 0); gl.uniform1i(this.u.t1, 1); gl.uniform1i(this.u.t2, 2); gl.uniform1i(this.u.tc, 3);
+    const id0 = new Uint32Array(d.n); for (let i = 0; i < d.n; i++) id0[i] = i;
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.ib); gl.bufferData(gl.ARRAY_BUFFER, id0, gl.DYNAMIC_DRAW);
+    if (this.wk) this.wk.terminate();
+    this.wk = new Worker(wkURL); this.wk.postMessage({pos: d.pos.slice()}); this.busy = false; this.sorted = null; this.seq = (this.seq || 0) + 1;
+    const seq = this.seq;
+    this.wk.onmessage = e => { if (seq !== this.seq) return; this.busy = false; gl.bindBuffer(gl.ARRAY_BUFFER, this.ib); gl.bufferData(gl.ARRAY_BUFFER, e.data.idx, gl.DYNAMIC_DRAW); this.drawNow = true; };
+    this.data = d; this.m = m; this.ld.hidden = true; this.drawNow = true;
+  }
+  draw(cam, force){
+    const gl = this.gl; if (!gl || this.lost) return;
+    const dpr = Math.min(devicePixelRatio || 1, st.layout > 4 ? 1 : 1.5), W = Math.round(this.cv.clientWidth*dpr), H = Math.round(this.cv.clientHeight*dpr);
+    if (this.cv.width !== W || this.cv.height !== H){ this.cv.width = W; this.cv.height = H; force = true; }
+    if (!force && !this.drawNow) return; this.drawNow = false;
+    gl.viewport(0, 0, W, H); gl.clearColor(.067, .067, .067, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    const d = this.data; if (!d) return;
+    const key = cam.R[2].concat(cam.t[2]).map(v => v.toFixed(4)).join();
+    if (key !== this.sorted && !this.busy){ this.busy = true; this.sorted = key; this.wk.postMessage({v: [...cam.R[2], cam.t[2]]}); }
+    const m = this.m, fx = m.f_over_w*W;
+    gl.useProgram(this.p); gl.bindVertexArray(this.vao);
+    gl.uniformMatrix4fv(this.u.V, false, cam.m); gl.uniform2f(this.u.F, fx, fx*m.fy_over_fx); gl.uniform2f(this.u.C, W/2, H/2);
+    gl.uniform2f(this.u.VP, W, H); gl.uniform2f(this.u.D, m.disp_range[0], m.disp_range[1]);
+    gl.uniform1f(this.u.S, st.size); gl.uniform1i(this.u.M, st.mode);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, d.n);
+  }
+}
+
+// ---------- layout ----------
+function layoutPanels(){
+  const n = st.layout, box = $('#panels'), W = box.clientWidth, ar = scene.width/scene.height;
+  const cols = n === 2 ? 2 : n === 4 ? (W < 700 ? 2 : 4) : (W < 700 ? 2 : 4);
+  const rows = Math.ceil(n/cols), maxH = Math.max(240, (innerHeight - 230)/(n === 2 ? 1 : rows > 1 ? 2 : 1.4));
+  const w = Math.floor(Math.min((W - 10*(cols-1))/cols, maxH*ar));
+  for (const p of panels){ p.el.style.width = w + 'px'; p.vw.style.height = Math.round(w/ar) + 'px'; p.drawNow = true; }
+}
+function buildPanels(){
+  const box = $('#panels'), keys = scene.methods.map(m => m.key);
+  while (panels.length < st.layout){ const p = new Panel(panels.length); panels.push(p); }
+  panels.forEach((p, i) => { if (i < st.layout){ if (!p.el.isConnected) box.append(p.el); } else p.el.remove(); });
+  const def = DEFAULTS[st.layout] || keys;
+  panels.slice(0, st.layout).forEach((p, i) => {
+    let k = st.sel[i]; if (!keys.includes(k)) k = keys.includes(def[i]) ? def[i] : keys[i % keys.length];
+    st.sel[i] = k; if (p.sel.options.length !== keys.length || p.want !== k || p.sceneStem !== scene.stem){ p.sceneStem = scene.stem; p.options(k); }
+  });
+  for (const b of document.querySelectorAll('#layout button')) b.setAttribute('aria-pressed', String(+b.dataset.v === st.layout));
+  layoutPanels();
+}
+
+// ---------- static sections ----------
+function fmt(v, d){ return v == null ? '–' : Number(v).toFixed(d); }
+function renderStats(){
+  const ms = [...scene.methods].sort((a, b) => (a.kind === 'gaussians') - (b.kind === 'gaussians'));
+  $('#tcap').innerHTML = '<b>Table 1.</b> ' + esc(scene.title || scene.stem) + ' (' + esc(scene.width + '×' + scene.height) + (scene.source ? ', ' + esc(scene.source) : '') + ').';
+  const inf = ms.filter(m => m.timing === 'inference');
+  const tBest = Math.min(...inf.map(m => m.inference_s));
+  const B = (v, best, d) => v == null ? '–' : (v === best ? '<b>' + esc(fmt(v, d)) + '</b>' : esc(fmt(v, d)));
+  let prev = null;
+  $('#tb').innerHTML = ms.map(m => {
+    const mid = prev && prev !== m.kind; prev = m.kind;
+    return '<tr' + (mid ? ' class="mid"' : '') + '><td>' + esc(m.label.replace(' (3DGS)', '')) + '</td><td>' + (m.kind === 'gaussians' ? '3D Gaussians' : 'point map') + '</td><td>' + esc(m.scale.replace(' (relative)', '')) + '</td><td>' + esc((m.proc_res || []).join('×')) + '</td><td>' + (m.timing === 'inference' ? B(m.inference_s, tBest, 2) : esc(fmt(m.inference_s, 1)) + ' <span class="tl">incl. load</span>') + '</td><td>' + esc(fmt(m.ply_bytes/1e6, 1)) + '</td></tr>';
+  }).join('');
+  $('#grid').src = scene.grid;
+  const v = $('#vid'); $('#vfig').hidden = !scene.video; if (scene.video) v.src = scene.video;
+}
+function setScene(stem){
+  scene = man.scenes.find(s => s.stem === stem) || man.scenes[0]; st.scene = scene.stem;
+  for (const b of document.querySelectorAll('#scenes button')) b.setAttribute('aria-pressed', String(b.dataset.v === scene.stem));
+  for (const k of [...cache.keys()]) if (!scene.methods.some(m => (m.url || m.file) === k)) cache.delete(k);  // free other scenes
+  renderStats(); buildPanels(); dirty = true;
+}
+
+// ---------- state ----------
+function save(){ try { localStorage.setItem('w3d-view', JSON.stringify(st)); } catch (e) {} }
+function pressed(){ for (const b of document.querySelectorAll('#mode button')) b.setAttribute('aria-pressed', String(+b.dataset.v === st.mode)); }
+
+function loop(t){
+  if (swing){ const s = (t - swing)/6000*2*Math.PI; st.cam.yaw = 35*Math.sin(s); st.cam.pitch = 12*Math.sin(2*s); dirty = true; }
+  const cam = w2c(st.cam);
+  for (const p of panels.slice(0, st.layout)) p.draw(cam, dirty);
+  dirty = false;
+  requestAnimationFrame(loop);
+}
+
+async function start(saved){
+  try { Object.assign(st, saved && saved.cam ? saved : JSON.parse(localStorage.getItem('w3d-view') || '{}')); } catch (e) {}
+  $('#size').value = st.size; pressed();
+  const r = await fetch('manifest.json'); man = await r.json();
+  $('#scenes').innerHTML = man.scenes.map(s => '<button data-v="' + esc(s.stem) + '" title="' + esc(s.desc || '') + '"><img loading="lazy" alt="" src="' + esc(s.image) + '">' + esc(s.title || s.stem) + '</button>').join('');
+  setScene(st.scene);
+  requestAnimationFrame(loop);
+}
+
+$('#layout').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.layout = +b.dataset.v; buildPanels(); dirty = true; save(); });
+$('#views').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v === 'swing'){ if (swing) stopSwing(); else { st.cam = {yaw:0, pitch:0, dist:1, piv:[0,0,1]}; swing = performance.now(); b.setAttribute('aria-pressed','true'); } }
+  else setView(b.dataset.v); });
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.mode = +b.dataset.v; pressed(); dirty = true; save(); });
+$('#size').addEventListener('input', e => { st.size = +e.target.value; dirty = true; save(); });
+$('#scenes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.v === st.scene) return;
+  st.cam = {yaw:0, pitch:0, dist:1, piv:[0,0,1]}; stopSwing(); setScene(b.dataset.v); save(); });
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function paintTheme(){ const d = document.documentElement.dataset.theme === 'dark'; $('#theme').innerHTML = (d ? SUN : MOON) + (d ? 'Light' : 'Dark'); $('#theme').setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); }
+$('#theme').addEventListener('click', () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('w3d-theme2', r.dataset.theme); } catch (e) {} paintTheme(); });
+paintTheme();
+const ro = new ResizeObserver(() => { if (scene) layoutPanels(); }); ro.observe($('#panels'));
+addEventListener('keydown', e => { if (e.target.closest('select,input')) return; const k = {'1':'input','2':'back'}[e.key]; if (k) setView(k); });
+
+start(null);
+}
+</script>
+</body>
+</html>

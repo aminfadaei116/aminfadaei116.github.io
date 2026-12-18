@@ -1,0 +1,2615 @@
+{
+ "scenes": [
+  {
+   "stem": "living_room",
+   "image": "data/living_room/input.jpg",
+   "width": 1080,
+   "height": 1440,
+   "grid": "data/living_room/grid.jpg",
+   "video": "data/living_room/orbit_all.mp4",
+   "methods": [
+    {
+     "key": "pi3",
+     "label": "Pi3",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/living_room/pi3.glb",
+     "bytes": 4839436,
+     "n": 241905,
+     "n_full": 241905,
+     "bbox": [
+      [
+       -0.8208585977554321,
+       -0.6473250389099121,
+       0.6803852915763855
+      ],
+      [
+       0.8453087210655212,
+       0.5698739886283875,
+       2.1261017322540283
+      ]
+     ],
+     "lscale": [
+      -6.561066203119907,
+      -5.421680032086942
+     ],
+     "f_over_w": 0.8313066959381104,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 62.1,
+     "median_depth": 1.221,
+     "disp_range": [
+      0.6092,
+      1.7092
+     ],
+     "proc_res": [
+      574,
+      434
+     ],
+     "inference_s": 0.907,
+     "peak_mem_gb": 5.83,
+     "orbit_coverage": 0.826,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/f347854df88441106d9556b6d7e02da0",
+     "ply_bytes": 3736905
+    },
+    {
+     "key": "pi3x",
+     "label": "Pi3X",
+     "kind": "points",
+     "scale": "metric (approx.)",
+     "file": "data/living_room/pi3x.glb",
+     "bytes": 4874012,
+     "n": 243634,
+     "n_full": 243634,
+     "bbox": [
+      [
+       -1.7527036666870117,
+       -1.4100297689437866,
+       1.5844556093215942
+      ],
+      [
+       1.8782809972763062,
+       1.258932113647461,
+       4.840601921081543
+      ]
+     ],
+     "lscale": [
+      -5.761894316387669,
+      -4.645096039674227
+     ],
+     "f_over_w": 0.8705835938453674,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 59.7,
+     "median_depth": 2.833,
+     "disp_range": [
+      0.6171,
+      1.7103
+     ],
+     "proc_res": [
+      574,
+      434
+     ],
+     "inference_s": 1.048,
+     "peak_mem_gb": 6.26,
+     "orbit_coverage": 0.832,
+     "timing": "inference",
+     "note": "Pi3X with metric head; multimodal conditioning off (keeping it on gives identical results). With one image the metric factor is almost constant (0.281–0.287 across all 7 test images), so its metric depth is close to a fixed rescale: the aerial canyon comes out ~5.6 m deep.",
+     "url": "/_blob/806d531f5093a31b947d7ebbb54a0d59",
+     "ply_bytes": 3736920
+    },
+    {
+     "key": "vggt",
+     "label": "VGGT-1B",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/living_room/vggt.glb",
+     "bytes": 3941616,
+     "n": 197014,
+     "n_full": 197014,
+     "bbox": [
+      [
+       -0.6869637370109558,
+       -0.4138670265674591,
+       0.3895885944366455
+      ],
+      [
+       0.7457755208015442,
+       0.3812747001647949,
+       1.337934970855713
+      ]
+     ],
+     "lscale": [
+      -6.7302715493198715,
+      -5.496480199753264
+     ],
+     "f_over_w": 0.6241675615310669,
+     "fy_over_fx": 1.3254411220550537,
+     "hfov_deg": 77.4,
+     "median_depth": 0.794,
+     "disp_range": [
+      0.6304,
+      1.6907
+     ],
+     "proc_res": [
+      518,
+      392
+     ],
+     "inference_s": 1.065,
+     "peak_mem_gb": 7.4,
+     "orbit_coverage": 0.798,
+     "timing": "inference",
+     "note": "On portrait input it predicts the same field of view horizontally and vertically (fy/fx ≈ 1.33), so the reconstruction comes out about a third too wide.",
+     "url": "/_blob/84dbd4da08f8725cb48366c7a6309bf4",
+     "ply_bytes": 3046020
+    },
+    {
+     "key": "vggt_omega",
+     "label": "VGGT-Ω",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/living_room/vggt_omega.glb",
+     "bytes": 5154228,
+     "n": 257644,
+     "n_full": 257644,
+     "bbox": [
+      [
+       -0.5372287631034851,
+       -0.4338373839855194,
+       0.5116227269172668
+      ],
+      [
+       0.5782243609428406,
+       0.3851667642593384,
+       1.5771857500076294
+      ]
+     ],
+     "lscale": [
+      -6.9809522032140405,
+      -5.8551423387218495
+     ],
+     "f_over_w": 0.9215567708015442,
+     "fy_over_fx": 1.0038597583770752,
+     "hfov_deg": 57.0,
+     "median_depth": 0.916,
+     "disp_range": [
+      0.624,
+      1.7118
+     ],
+     "proc_res": [
+      592,
+      448
+     ],
+     "inference_s": 0.73,
+     "peak_mem_gb": 4.82,
+     "orbit_coverage": 0.829,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/e973aaed6e5242096324946b72f9f3f3",
+     "ply_bytes": 3898845
+    },
+    {
+     "key": "da3",
+     "label": "DA3-Nested",
+     "kind": "points",
+     "scale": "metric",
+     "file": "data/living_room/da3.glb",
+     "bytes": 3645752,
+     "n": 182221,
+     "n_full": 182221,
+     "bbox": [
+      [
+       -1.7927372455596924,
+       -1.436091661453247,
+       1.599071741104126
+      ],
+      [
+       1.8901901245117188,
+       1.3261668682098389,
+       5.060781002044678
+      ]
+     ],
+     "lscale": [
+      -5.653366448466397,
+      -4.501268909983122
+     ],
+     "f_over_w": 0.9050306081771851,
+     "fy_over_fx": 0.9888982772827148,
+     "hfov_deg": 57.8,
+     "median_depth": 2.966,
+     "disp_range": [
+      0.6213,
+      1.717
+     ],
+     "proc_res": [
+      504,
+      378
+     ],
+     "inference_s": 1.131,
+     "peak_mem_gb": 7.34,
+     "orbit_coverage": 0.823,
+     "timing": "inference",
+     "note": "Lowest 2% confidence + sky mask removed (the GLB exporter's adaptive threshold cuts holes).",
+     "url": "/_blob/25ba0a11c4847ad3329c89ba95816e81",
+     "ply_bytes": 2800695
+    },
+    {
+     "key": "moge",
+     "label": "MoGe-L",
+     "kind": "points",
+     "scale": "affine-invariant (relative)",
+     "file": "data/living_room/moge.glb",
+     "bytes": 12001340,
+     "n": 600000,
+     "n_full": 1540037,
+     "bbox": [
+      [
+       -0.8624825477600098,
+       -0.6880151629447937,
+       0.7842954993247986
+      ],
+      [
+       0.9178004860877991,
+       0.6244717240333557,
+       2.4027512073516846
+      ]
+     ],
+     "lscale": [
+      -6.9295061576756,
+      -5.809922310431167
+     ],
+     "f_over_w": 0.8917712569236755,
+     "fy_over_fx": 0.9999999403953552,
+     "hfov_deg": 58.6,
+     "median_depth": 1.421,
+     "disp_range": [
+      0.6208,
+      1.7066
+     ],
+     "proc_res": [
+      1440,
+      1080
+     ],
+     "inference_s": 2.319,
+     "peak_mem_gb": 2.47,
+     "orbit_coverage": 0.839,
+     "timing": "inference",
+     "note": "Full-resolution point map, subsampled for the web viewer (splats enlarged to compensate).",
+     "url": "/_blob/685a893262a0b7416cdc88f7bdb6205d",
+     "ply_bytes": 23328181
+    },
+    {
+     "key": "ml_sharp",
+     "label": "ML-Sharp (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/living_room/ml_sharp.glb",
+     "bytes": 23594308,
+     "n": 1179648,
+     "n_full": 1179648,
+     "bbox": [
+      [
+       -2.7700700759887695,
+       -3.68538498878479,
+       2.013686180114746
+      ],
+      [
+       3.2496254444122314,
+       3.334479331970215,
+       8.18659496307373
+      ]
+     ],
+     "lscale": [
+      -8.058393427081732,
+      -2.8549178085518077
+     ],
+     "f_over_w": 1.1556254625320435,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 46.8,
+     "median_depth": 4.473,
+     "disp_range": [
+      0.6043,
+      1.7222
+     ],
+     "proc_res": [
+      1440,
+      1080
+     ],
+     "inference_s": 6.009,
+     "peak_mem_gb": 6.94,
+     "orbit_coverage": 0.974,
+     "timing": "inference",
+     "note": "Focal from EXIF or Sharp's 30 mm prior. Large floaters appear once the camera leaves the input view.",
+     "url": "/_blob/414953db0a6790eecff4056b87834717",
+     "ply_bytes": 66061086
+    },
+    {
+     "key": "infinisplat",
+     "label": "InfiniSplat (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/living_room/infinisplat.glb",
+     "bytes": 24001356,
+     "n": 1200000,
+     "n_full": 1487900,
+     "bbox": [
+      [
+       -2.3142812252044678,
+       -1.7958346605300903,
+       2.567715644836426
+      ],
+      [
+       2.5424387454986572,
+       1.6544723510742188,
+       8.046493530273438
+      ]
+     ],
+     "lscale": [
+      -9.020010016562813,
+      -2.0605620128740667
+     ],
+     "f_over_w": 1.1556254625320435,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 46.8,
+     "median_depth": 5.199,
+     "disp_range": [
+      0.6694,
+      1.8859
+     ],
+     "proc_res": [
+      1152,
+      1536
+     ],
+     "inference_s": 49.23,
+     "peak_mem_gb": null,
+     "orbit_coverage": 0.877,
+     "timing": "wall incl. load",
+     "note": "Time is wall clock including model load (runs through the repo CLI). Fixed 1536×1152 inference size.",
+     "url": "/_blob/bab935ab5344c012597008ebe835d291",
+     "ply_bytes": 83323198
+    }
+   ],
+   "title": "Living room",
+   "desc": "Indoor phone photo, portrait",
+   "source": "InfiniSplat examples"
+  },
+  {
+   "stem": "valley",
+   "title": "Aerial canyon",
+   "desc": "Outdoor landscape, 672×378",
+   "source": "Pi3 examples",
+   "image": "data/valley/input.jpg",
+   "width": 672,
+   "height": 378,
+   "grid": "data/valley/grid.jpg",
+   "video": "data/valley/orbit_all.mp4",
+   "methods": [
+    {
+     "key": "pi3",
+     "label": "Pi3",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/valley/pi3.glb",
+     "bytes": 3639196,
+     "n": 181893,
+     "n_full": 181893,
+     "bbox": [
+      [
+       -0.6113126277923584,
+       -0.3672436773777008,
+       0.6045399308204651
+      ],
+      [
+       0.585290789604187,
+       0.3337697684764862,
+       1.840567708015442
+      ]
+     ],
+     "lscale": [
+      -7.116414726534181,
+      -6.003053129414828
+     ],
+     "f_over_w": 0.8312594890594482,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 62.1,
+     "median_depth": 0.984,
+     "disp_range": [
+      0.6274,
+      1.5388
+     ],
+     "proc_res": [
+      378,
+      672
+     ],
+     "inference_s": 0.731,
+     "peak_mem_gb": 5.83,
+     "orbit_coverage": 0.6,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/41f49edf305b96a20be48b600bc58dd0",
+     "ply_bytes": 2836035
+    },
+    {
+     "key": "pi3x",
+     "label": "Pi3X",
+     "kind": "points",
+     "scale": "metric (approx.)",
+     "file": "data/valley/pi3x.glb",
+     "bytes": 4847972,
+     "n": 242332,
+     "n_full": 242332,
+     "bbox": [
+      [
+       -4.6668219566345215,
+       -4.2871809005737305,
+       3.018266201019287
+      ],
+      [
+       3.897830009460449,
+       1.668984055519104,
+       13.39724063873291
+      ]
+     ],
+     "lscale": [
+      -5.561557787636998,
+      -4.071191560635596
+     ],
+     "f_over_w": 0.876603901386261,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 59.4,
+     "median_depth": 5.64,
+     "disp_range": [
+      0.5333,
+      1.7194
+     ],
+     "proc_res": [
+      378,
+      672
+     ],
+     "inference_s": 0.953,
+     "peak_mem_gb": 6.27,
+     "orbit_coverage": 0.713,
+     "timing": "inference",
+     "note": "Pi3X with metric head; multimodal conditioning off (keeping it on gives identical results). With one image the metric factor is almost constant (0.281–0.287 across all 7 test images), so its metric depth is close to a fixed rescale: the aerial canyon comes out ~5.6 m deep.",
+     "url": "/_blob/56bea68f37bdac23c8bd5526ea801ae2",
+     "ply_bytes": 3778635
+    },
+    {
+     "key": "vggt",
+     "label": "VGGT-1B",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/valley/vggt.glb",
+     "bytes": 2819092,
+     "n": 140888,
+     "n_full": 140888,
+     "bbox": [
+      [
+       -0.667003870010376,
+       -0.667269766330719,
+       0.522306501865387
+      ],
+      [
+       0.597122311592102,
+       0.2573869526386261,
+       2.117793083190918
+      ]
+     ],
+     "lscale": [
+      -7.0759080334457085,
+      -5.676032800416008
+     ],
+     "f_over_w": 0.8947150707244873,
+     "fy_over_fx": 1.0032408237457275,
+     "hfov_deg": 58.4,
+     "median_depth": 0.888,
+     "disp_range": [
+      0.5519,
+      1.5708
+     ],
+     "proc_res": [
+      294,
+      518
+     ],
+     "inference_s": 0.714,
+     "peak_mem_gb": 7.27,
+     "orbit_coverage": 0.712,
+     "timing": "inference",
+     "note": "On portrait input it predicts the same field of view horizontally and vertically (fy/fx ≈ 1.33), so the reconstruction comes out about a third too wide.",
+     "url": "/_blob/276a43d5a7d23ebc551f3bc2381a70c0",
+     "ply_bytes": 2238870
+    },
+    {
+     "key": "vggt_omega",
+     "label": "VGGT-Ω",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/valley/vggt_omega.glb",
+     "bytes": 5004524,
+     "n": 250159,
+     "n_full": 250159,
+     "bbox": [
+      [
+       -0.5544893145561218,
+       -0.4592492878437042,
+       0.5706093311309814
+      ],
+      [
+       0.5273156762123108,
+       0.2131224274635315,
+       2.024395227432251
+      ]
+     ],
+     "lscale": [
+      -7.512210440750083,
+      -6.245888977994486
+     ],
+     "f_over_w": 1.1384743452072144,
+     "fy_over_fx": 1.0020636320114136,
+     "hfov_deg": 47.4,
+     "median_depth": 0.948,
+     "disp_range": [
+      0.6085,
+      1.566
+     ],
+     "proc_res": [
+      384,
+      688
+     ],
+     "inference_s": 0.692,
+     "peak_mem_gb": 4.81,
+     "orbit_coverage": 0.681,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/e008acab970310283c2b7dbfc0e8fac5",
+     "ply_bytes": 3883800
+    },
+    {
+     "key": "da3",
+     "label": "DA3-Nested",
+     "kind": "points",
+     "scale": "metric",
+     "file": "data/valley/da3.glb",
+     "bytes": 2608512,
+     "n": 130359,
+     "n_full": 130359,
+     "bbox": [
+      [
+       -4.846649646759033,
+       -4.49960994720459,
+       3.317671060562134
+      ],
+      [
+       5.46329927444458,
+       2.1622250080108643,
+       13.870519638061523
+      ]
+     ],
+     "lscale": [
+      -5.0861536531821105,
+      -3.655651072856722
+     ],
+     "f_over_w": 0.7986426949501038,
+     "fy_over_fx": 0.9833250045776367,
+     "hfov_deg": 64.1,
+     "median_depth": 6.234,
+     "disp_range": [
+      0.551,
+      1.7344
+     ],
+     "proc_res": [
+      280,
+      504
+     ],
+     "inference_s": 1.062,
+     "peak_mem_gb": 7.22,
+     "orbit_coverage": 0.69,
+     "timing": "inference",
+     "note": "Lowest 2% confidence + sky mask removed (the GLB exporter's adaptive threshold cuts holes).",
+     "url": "/_blob/12b18c8c29c8e297d407f33ae4547fc7",
+     "ply_bytes": 2074635
+    },
+    {
+     "key": "moge",
+     "label": "MoGe-L",
+     "kind": "points",
+     "scale": "affine-invariant (relative)",
+     "file": "data/valley/moge.glb",
+     "bytes": 4839496,
+     "n": 241908,
+     "n_full": 241908,
+     "bbox": [
+      [
+       -1.9462274312973022,
+       -1.8434910774230957,
+       0.8228471279144287
+      ],
+      [
+       1.465769648551941,
+       0.5364239811897278,
+       4.8181023597717285
+      ]
+     ],
+     "lscale": [
+      -6.682483987404913,
+      -4.915118980005922
+     ],
+     "f_over_w": 0.7331233620643616,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 68.6,
+     "median_depth": 1.592,
+     "disp_range": [
+      0.4706,
+      1.7735
+     ],
+     "proc_res": [
+      378,
+      672
+     ],
+     "inference_s": 1.79,
+     "peak_mem_gb": 2.46,
+     "orbit_coverage": 0.711,
+     "timing": "inference",
+     "note": "Full-resolution point map, subsampled for the web viewer (splats enlarged to compensate).",
+     "url": "/_blob/6bf5143b0ffeda155c96ec01d67cee7c",
+     "ply_bytes": 3810420
+    },
+    {
+     "key": "ml_sharp",
+     "label": "ML-Sharp (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/valley/ml_sharp.glb",
+     "bytes": 23594312,
+     "n": 1179648,
+     "n_full": 1179648,
+     "bbox": [
+      [
+       -16.534133911132812,
+       -10.736427307128906,
+       2.3011274337768555
+      ],
+      [
+       19.643836975097656,
+       5.842907428741455,
+       28.749841690063477
+      ]
+     ],
+     "lscale": [
+      -8.332191396701257,
+      -1.5002537766063957
+     ],
+     "f_over_w": 0.795542299747467,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 64.3,
+     "median_depth": 5.859,
+     "disp_range": [
+      0.3685,
+      2.1102
+     ],
+     "proc_res": [
+      378,
+      672
+     ],
+     "inference_s": 4.617,
+     "peak_mem_gb": 6.92,
+     "orbit_coverage": 0.968,
+     "timing": "inference",
+     "note": "Focal from EXIF or Sharp's 30 mm prior. Large floaters appear once the camera leaves the input view.",
+     "url": "/_blob/9dfbe67b92e52875dd7c10011f72d577",
+     "ply_bytes": 66061086
+    },
+    {
+     "key": "infinisplat",
+     "label": "InfiniSplat (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/valley/infinisplat.glb",
+     "bytes": 24001352,
+     "n": 1200000,
+     "n_full": 1476405,
+     "bbox": [
+      [
+       -4.630560398101807,
+       -5.259510517120361,
+       2.745311737060547
+      ],
+      [
+       3.4849421977996826,
+       2.4209485054016113,
+       13.72087287902832
+      ]
+     ],
+     "lscale": [
+      -9.20984667903459,
+      -1.6339732016154573
+     ],
+     "f_over_w": 0.795542299747467,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 64.3,
+     "median_depth": 5.747,
+     "disp_range": [
+      0.4555,
+      1.8793
+     ],
+     "proc_res": [
+      1152,
+      1536
+     ],
+     "inference_s": 31.36,
+     "peak_mem_gb": null,
+     "orbit_coverage": 0.812,
+     "timing": "wall incl. load",
+     "note": "Time is wall clock including model load (runs through the repo CLI). Fixed 1536×1152 inference size.",
+     "url": "/_blob/a736685896e4971a17db24452ca0ebfb",
+     "ply_bytes": 82679478
+    }
+   ]
+  },
+  {
+   "stem": "courtyard",
+   "title": "Courtyard",
+   "desc": "Outdoor, ETH3D",
+   "source": "ETH3D via InfiniSplat examples",
+   "image": "data/courtyard/input.jpg",
+   "width": 1536,
+   "height": 1024,
+   "grid": "data/courtyard/grid.jpg",
+   "video": "data/courtyard/orbit_all.mp4",
+   "methods": [
+    {
+     "key": "pi3",
+     "label": "Pi3",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/courtyard/pi3.glb",
+     "bytes": 4179096,
+     "n": 208888,
+     "n_full": 208888,
+     "bbox": [
+      [
+       -1.4965327978134155,
+       -0.9146453738212585,
+       0.3778342008590698
+      ],
+      [
+       1.5072343349456787,
+       0.2673283815383911,
+       1.6894779205322266
+      ]
+     ],
+     "lscale": [
+      -7.052211709663513,
+      -5.554492315201436
+     ],
+     "f_over_w": 0.5315185785293579,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 86.5,
+     "median_depth": 1.107,
+     "disp_range": [
+      0.668,
+      2.5499
+     ],
+     "proc_res": [
+      406,
+      616
+     ],
+     "inference_s": 0.688,
+     "peak_mem_gb": 5.83,
+     "orbit_coverage": 0.641,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/2feeddc71fe6638dffcd64949ba4de74",
+     "ply_bytes": 3371505
+    },
+    {
+     "key": "pi3x",
+     "label": "Pi3X",
+     "kind": "points",
+     "scale": "metric (approx.)",
+     "file": "data/courtyard/pi3x.glb",
+     "bytes": 4721908,
+     "n": 236029,
+     "n_full": 236029,
+     "bbox": [
+      [
+       -5.552670001983643,
+       -3.38608717918396,
+       1.571194052696228
+      ],
+      [
+       5.477380275726318,
+       1.0324188470840454,
+       6.711282253265381
+      ]
+     ],
+     "lscale": [
+      -5.699157967523473,
+      -4.247203888484861
+     ],
+     "f_over_w": 0.5712460875511169,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 82.4,
+     "median_depth": 5.64,
+     "disp_range": [
+      0.8579,
+      3.1248
+     ],
+     "proc_res": [
+      406,
+      616
+     ],
+     "inference_s": 0.928,
+     "peak_mem_gb": 6.26,
+     "orbit_coverage": 0.661,
+     "timing": "inference",
+     "note": "Pi3X with metric head; multimodal conditioning off (keeping it on gives identical results). With one image the metric factor is almost constant (0.281–0.287 across all 7 test images), so its metric depth is close to a fixed rescale: the aerial canyon comes out ~5.6 m deep.",
+     "url": "/_blob/3492cb8b702f139deb231ca05258cc3e",
+     "ply_bytes": 3751050
+    },
+    {
+     "key": "vggt",
+     "label": "VGGT-1B",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/courtyard/vggt.glb",
+     "bytes": 3325596,
+     "n": 166213,
+     "n_full": 166213,
+     "bbox": [
+      [
+       -0.9963423013687134,
+       -0.6178269982337952,
+       0.3297453820705414
+      ],
+      [
+       1.0150086879730225,
+       0.2148459553718567,
+       1.2830220460891724
+      ]
+     ],
+     "lscale": [
+      -7.115444056085426,
+      -5.756791248448774
+     ],
+     "f_over_w": 0.58763587474823,
+     "fy_over_fx": 1.0006030797958374,
+     "hfov_deg": 80.8,
+     "median_depth": 1.049,
+     "disp_range": [
+      0.8712,
+      2.7931
+     ],
+     "proc_res": [
+      350,
+      518
+     ],
+     "inference_s": 0.692,
+     "peak_mem_gb": 7.34,
+     "orbit_coverage": 0.675,
+     "timing": "inference",
+     "note": "On portrait input it predicts the same field of view horizontally and vertically (fy/fx ≈ 1.33), so the reconstruction comes out about a third too wide.",
+     "url": "/_blob/a725be07342ae846c7f464a40fe0592c",
+     "ply_bytes": 2665305
+    },
+    {
+     "key": "vggt_omega",
+     "label": "VGGT-Ω",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/courtyard/vggt_omega.glb",
+     "bytes": 4880164,
+     "n": 243941,
+     "n_full": 243941,
+     "bbox": [
+      [
+       -1.0284333229064941,
+       -0.6381603479385376,
+       0.33022138476371765
+      ],
+      [
+       1.0489482879638672,
+       0.21537843346595764,
+       1.3003511428833008
+      ]
+     ],
+     "lscale": [
+      -7.311693438458204,
+      -5.9410671615606185
+     ],
+     "f_over_w": 0.5944426655769348,
+     "fy_over_fx": 1.000641942024231,
+     "hfov_deg": 80.1,
+     "median_depth": 1.112,
+     "disp_range": [
+      0.8766,
+      2.8894
+     ],
+     "proc_res": [
+      416,
+      624
+     ],
+     "inference_s": 0.669,
+     "peak_mem_gb": 4.8,
+     "orbit_coverage": 0.676,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/6d9d27eed74ef782fd60b7d9a089d26b",
+     "ply_bytes": 3816060
+    },
+    {
+     "key": "da3",
+     "label": "DA3-Nested",
+     "kind": "points",
+     "scale": "metric",
+     "file": "data/courtyard/da3.glb",
+     "bytes": 3028892,
+     "n": 151378,
+     "n_full": 151378,
+     "bbox": [
+      [
+       -6.043285846710205,
+       -3.7460737228393555,
+       1.246983289718628
+      ],
+      [
+       5.969302177429199,
+       1.0469988584518433,
+       6.387589454650879
+      ]
+     ],
+     "lscale": [
+      -5.598922878937934,
+      -3.965293178736942
+     ],
+     "f_over_w": 0.5012710690498352,
+     "fy_over_fx": 0.9979366064071655,
+     "hfov_deg": 89.9,
+     "median_depth": 5.45,
+     "disp_range": [
+      0.8749,
+      3.4421
+     ],
+     "proc_res": [
+      336,
+      504
+     ],
+     "inference_s": 1.065,
+     "peak_mem_gb": 7.28,
+     "orbit_coverage": 0.649,
+     "timing": "inference",
+     "note": "Lowest 2% confidence + sky mask removed (the GLB exporter's adaptive threshold cuts holes).",
+     "url": "/_blob/6df52a45b48f3dc244951c9fe159ef25",
+     "ply_bytes": 2489535
+    },
+    {
+     "key": "moge",
+     "label": "MoGe-L",
+     "kind": "points",
+     "scale": "affine-invariant (relative)",
+     "file": "data/courtyard/moge.glb",
+     "bytes": 12001340,
+     "n": 600000,
+     "n_full": 1539427,
+     "bbox": [
+      [
+       -1.8032835721969604,
+       -1.1032966375350952,
+       0.5689419507980347
+      ],
+      [
+       1.7797279357910156,
+       0.3695797622203827,
+       2.2927513122558594
+      ]
+     ],
+     "lscale": [
+      -7.159778114137072,
+      -5.766048635020719
+     ],
+     "f_over_w": 0.5725244879722595,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 82.3,
+     "median_depth": 1.828,
+     "disp_range": [
+      0.8601,
+      2.8611
+     ],
+     "proc_res": [
+      1024,
+      1536
+     ],
+     "inference_s": 1.398,
+     "peak_mem_gb": 2.47,
+     "orbit_coverage": 0.696,
+     "timing": "inference",
+     "note": "Full-resolution point map, subsampled for the web viewer (splats enlarged to compensate).",
+     "url": "/_blob/6b6a4f10505eb74c70cc397140cb9b73",
+     "ply_bytes": 23593141
+    },
+    {
+     "key": "ml_sharp",
+     "label": "ML-Sharp (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/courtyard/ml_sharp.glb",
+     "bytes": 23594312,
+     "n": 1179648,
+     "n_full": 1179648,
+     "bbox": [
+      [
+       -7.356310844421387,
+       -9.817394256591797,
+       2.2869627475738525
+      ],
+      [
+       13.90167236328125,
+       2.334641933441162,
+       43.33366775512695
+      ]
+     ],
+     "lscale": [
+      -8.028209706429246,
+      -1.1212851706189004
+     ],
+     "f_over_w": 0.8333333134651184,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 61.9,
+     "median_depth": 9.019,
+     "disp_range": [
+      0.3734,
+      3.07
+     ],
+     "proc_res": [
+      1024,
+      1536
+     ],
+     "inference_s": 5.122,
+     "peak_mem_gb": 6.94,
+     "orbit_coverage": 0.854,
+     "timing": "inference",
+     "note": "Focal from EXIF or Sharp's 30 mm prior. Large floaters appear once the camera leaves the input view.",
+     "url": "/_blob/5b5def375754164887410b7c10930f4a",
+     "ply_bytes": 66061086
+    },
+    {
+     "key": "infinisplat",
+     "label": "InfiniSplat (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/courtyard/infinisplat.glb",
+     "bytes": 24001352,
+     "n": 1200000,
+     "n_full": 1478707,
+     "bbox": [
+      [
+       -4.907921314239502,
+       -2.945854902267456,
+       2.000157356262207
+      ],
+      [
+       4.979436874389648,
+       0.9871125817298889,
+       8.451568603515625
+      ]
+     ],
+     "lscale": [
+      -8.987970617767202,
+      -1.8589933624747166
+     ],
+     "f_over_w": 0.8333333134651184,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 61.9,
+     "median_depth": 6.987,
+     "disp_range": [
+      0.8673,
+      3.199
+     ],
+     "proc_res": [
+      1152,
+      1536
+     ],
+     "inference_s": 30.92,
+     "peak_mem_gb": null,
+     "orbit_coverage": 0.68,
+     "timing": "wall incl. load",
+     "note": "Time is wall clock including model load (runs through the repo CLI). Fixed 1536×1152 inference size.",
+     "url": "/_blob/396604440ed36dd886951382736a0226",
+     "ply_bytes": 82808390
+    }
+   ]
+  },
+  {
+   "stem": "scannetpp_bedroom",
+   "title": "Bedroom",
+   "desc": "Indoor DSLR, very wide FoV",
+   "source": "ScanNet++ via InfiniSplat examples",
+   "image": "data/scannetpp_bedroom/input.jpg",
+   "width": 1752,
+   "height": 1168,
+   "grid": "data/scannetpp_bedroom/grid.jpg",
+   "video": "data/scannetpp_bedroom/orbit_all.mp4",
+   "methods": [
+    {
+     "key": "pi3",
+     "label": "Pi3",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/scannetpp_bedroom/pi3.glb",
+     "bytes": 4708396,
+     "n": 235353,
+     "n_full": 235353,
+     "bbox": [
+      [
+       -1.2925708293914795,
+       -0.9235762357711792,
+       0.31108370423316956
+      ],
+      [
+       0.9364116787910461,
+       0.7436441779136658,
+       1.9000900983810425
+      ]
+     ],
+     "lscale": [
+      -6.805268828928497,
+      -4.995674290050878
+     ],
+     "f_over_w": 0.34186017513275146,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 111.3,
+     "median_depth": 0.955,
+     "disp_range": [
+      0.5672,
+      2.5234
+     ],
+     "proc_res": [
+      406,
+      616
+     ],
+     "inference_s": 0.713,
+     "peak_mem_gb": 5.83,
+     "orbit_coverage": 0.718,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/b6c7508864f5e05cf417699137837b7d",
+     "ply_bytes": 3693810
+    },
+    {
+     "key": "pi3x",
+     "label": "Pi3X",
+     "kind": "points",
+     "scale": "metric (approx.)",
+     "file": "data/scannetpp_bedroom/pi3x.glb",
+     "bytes": 4682192,
+     "n": 234043,
+     "n_full": 234043,
+     "bbox": [
+      [
+       -2.1446189880371094,
+       -1.5456387996673584,
+       0.559695839881897
+      ],
+      [
+       1.5400390625,
+       1.2513046264648438,
+       3.2595038414001465
+      ]
+     ],
+     "lscale": [
+      -6.241014740707556,
+      -4.4790779057572845
+     ],
+     "f_over_w": 0.3498411178588867,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 110.0,
+     "median_depth": 1.638,
+     "disp_range": [
+      0.5679,
+      2.4734
+     ],
+     "proc_res": [
+      406,
+      616
+     ],
+     "inference_s": 0.934,
+     "peak_mem_gb": 6.26,
+     "orbit_coverage": 0.715,
+     "timing": "inference",
+     "note": "Pi3X with metric head; multimodal conditioning off (keeping it on gives identical results). With one image the metric factor is almost constant (0.281–0.287 across all 7 test images), so its metric depth is close to a fixed rescale: the aerial canyon comes out ~5.6 m deep.",
+     "url": "/_blob/916c0457b802152c3c7310fc05507f95",
+     "ply_bytes": 3639615
+    },
+    {
+     "key": "vggt",
+     "label": "VGGT-1B",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/scannetpp_bedroom/vggt.glb",
+     "bytes": 3340356,
+     "n": 166951,
+     "n_full": 166951,
+     "bbox": [
+      [
+       -0.9270805716514587,
+       -0.6695061326026917,
+       0.2599228024482727
+      ],
+      [
+       0.6716547608375549,
+       0.5579721927642822,
+       1.4847089052200317
+      ]
+     ],
+     "lscale": [
+      -6.902031437277181,
+      -5.159442029315634
+     ],
+     "f_over_w": 0.3741881549358368,
+     "fy_over_fx": 0.9976949095726013,
+     "hfov_deg": 106.4,
+     "median_depth": 0.766,
+     "disp_range": [
+      0.5797,
+      2.4752
+     ],
+     "proc_res": [
+      350,
+      518
+     ],
+     "inference_s": 0.788,
+     "peak_mem_gb": 7.34,
+     "orbit_coverage": 0.725,
+     "timing": "inference",
+     "note": "On portrait input it predicts the same field of view horizontally and vertically (fy/fx ≈ 1.33), so the reconstruction comes out about a third too wide.",
+     "url": "/_blob/06e79c296c82ad99fb11a98092574d8e",
+     "ply_bytes": 2665290
+    },
+    {
+     "key": "vggt_omega",
+     "label": "VGGT-Ω",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/scannetpp_bedroom/vggt_omega.glb",
+     "bytes": 4946340,
+     "n": 247250,
+     "n_full": 247250,
+     "bbox": [
+      [
+       -0.9811958074569702,
+       -0.7236171960830688,
+       0.2784459590911865
+      ],
+      [
+       0.7176593542098999,
+       0.5776445269584656,
+       1.6584250926971436
+      ]
+     ],
+     "lscale": [
+      -7.0636713937318305,
+      -5.279271734861506
+     ],
+     "f_over_w": 0.3911389708518982,
+     "fy_over_fx": 1.0032670497894287,
+     "hfov_deg": 103.9,
+     "median_depth": 0.845,
+     "disp_range": [
+      0.5715,
+      2.5302
+     ],
+     "proc_res": [
+      416,
+      624
+     ],
+     "inference_s": 0.657,
+     "peak_mem_gb": 4.8,
+     "orbit_coverage": 0.745,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/532115ebd612a573dcd8a15991d6a3bf",
+     "ply_bytes": 3816060
+    },
+    {
+     "key": "da3",
+     "label": "DA3-Nested",
+     "kind": "points",
+     "scale": "metric",
+     "file": "data/scannetpp_bedroom/da3.glb",
+     "bytes": 3094232,
+     "n": 154645,
+     "n_full": 154645,
+     "bbox": [
+      [
+       -2.267892599105835,
+       -1.5735323429107666,
+       0.7194814085960388
+      ],
+      [
+       1.5873910188674927,
+       1.3038767576217651,
+       3.9792943000793457
+      ]
+     ],
+     "lscale": [
+      -6.031255101432929,
+      -4.320926102390691
+     ],
+     "f_over_w": 0.44564712047576904,
+     "fy_over_fx": 0.9923660159111023,
+     "hfov_deg": 96.6,
+     "median_depth": 2.157,
+     "disp_range": [
+      0.5969,
+      2.5551
+     ],
+     "proc_res": [
+      336,
+      504
+     ],
+     "inference_s": 1.062,
+     "peak_mem_gb": 7.28,
+     "orbit_coverage": 0.726,
+     "timing": "inference",
+     "note": "Lowest 2% confidence + sky mask removed (the GLB exporter's adaptive threshold cuts holes).",
+     "url": "/_blob/ab5c93df4872fdbc225b7bb0c66ccde8",
+     "ply_bytes": 2489535
+    },
+    {
+     "key": "moge",
+     "label": "MoGe-L",
+     "kind": "points",
+     "scale": "affine-invariant (relative)",
+     "file": "data/scannetpp_bedroom/moge.glb",
+     "bytes": 12001340,
+     "n": 600000,
+     "n_full": 2031534,
+     "bbox": [
+      [
+       -1.2770689725875854,
+       -0.8598252534866333,
+       0.44649869203567505
+      ],
+      [
+       0.8949434757232666,
+       0.7247357964515686,
+       2.2294182777404785
+      ]
+     ],
+     "lscale": [
+      -7.15646036899828,
+      -5.548400859122191
+     ],
+     "f_over_w": 0.45101916790008545,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 95.9,
+     "median_depth": 1.216,
+     "disp_range": [
+      0.6052,
+      2.321
+     ],
+     "proc_res": [
+      1168,
+      1752
+     ],
+     "inference_s": 1.449,
+     "peak_mem_gb": 2.48,
+     "orbit_coverage": 0.76,
+     "timing": "inference",
+     "note": "Full-resolution point map, subsampled for the web viewer (splats enlarged to compensate).",
+     "url": "/_blob/99fac2dd1e13a3fdcd3c82dd841af1e0",
+     "ply_bytes": 30695221
+    },
+    {
+     "key": "ml_sharp",
+     "label": "ML-Sharp (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/scannetpp_bedroom/ml_sharp.glb",
+     "bytes": 23594308,
+     "n": 1179648,
+     "n_full": 1179648,
+     "bbox": [
+      [
+       -2.7018439769744873,
+       -1.597402572631836,
+       1.2705037593841553
+      ],
+      [
+       2.876094341278076,
+       1.6439701318740845,
+       7.60476541519165
+      ]
+     ],
+     "lscale": [
+      -8.77307789462203,
+      -2.8743717103155157
+     ],
+     "f_over_w": 0.8333333134651184,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 61.9,
+     "median_depth": 4.122,
+     "disp_range": [
+      0.6119,
+      2.4821
+     ],
+     "proc_res": [
+      1168,
+      1752
+     ],
+     "inference_s": 4.625,
+     "peak_mem_gb": 6.95,
+     "orbit_coverage": 0.906,
+     "timing": "inference",
+     "note": "Focal from EXIF or Sharp's 30 mm prior. Large floaters appear once the camera leaves the input view.",
+     "url": "/_blob/77eec6a26957f5c892436156f375af7e",
+     "ply_bytes": 66061086
+    },
+    {
+     "key": "infinisplat",
+     "label": "InfiniSplat (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/scannetpp_bedroom/infinisplat.glb",
+     "bytes": 24001352,
+     "n": 1200000,
+     "n_full": 1484424,
+     "bbox": [
+      [
+       -2.9659926891326904,
+       -1.7528413534164429,
+       1.528112530708313
+      ],
+      [
+       1.966171383857727,
+       1.5662460327148438,
+       8.403206825256348
+      ]
+     ],
+     "lscale": [
+      -9.289624339529778,
+      -1.9492218231746512
+     ],
+     "f_over_w": 0.8333333134651184,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 61.9,
+     "median_depth": 4.767,
+     "disp_range": [
+      0.6095,
+      2.6371
+     ],
+     "proc_res": [
+      1152,
+      1536
+     ],
+     "inference_s": 32.66,
+     "peak_mem_gb": null,
+     "orbit_coverage": 0.851,
+     "timing": "wall incl. load",
+     "note": "Time is wall clock including model load (runs through the repo CLI). Fixed 1536×1152 inference size.",
+     "url": "/_blob/101fa6039b9afd50499352ebe038227a",
+     "ply_bytes": 83128542
+    }
+   ]
+  },
+  {
+   "stem": "meerkat",
+   "title": "Meerkat",
+   "desc": "Stylized render, close-up",
+   "source": "InfiniSplat examples",
+   "image": "data/meerkat/input.jpg",
+   "width": 1440,
+   "height": 1912,
+   "grid": "data/meerkat/grid.jpg",
+   "video": "data/meerkat/orbit_all.mp4",
+   "methods": [
+    {
+     "key": "pi3",
+     "label": "Pi3",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/meerkat/pi3.glb",
+     "bytes": 4659196,
+     "n": 232893,
+     "n_full": 232893,
+     "bbox": [
+      [
+       -0.3372591733932495,
+       -0.40707826614379883,
+       1.0643413066864014
+      ],
+      [
+       0.33754000067710876,
+       0.3800337314605713,
+       1.72862708568573
+      ]
+     ],
+     "lscale": [
+      -7.010626331712829,
+      -6.525655012462684
+     ],
+     "f_over_w": 2.0385847091674805,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 27.6,
+     "median_depth": 1.186,
+     "disp_range": [
+      0.7039,
+      1.0629
+     ],
+     "proc_res": [
+      574,
+      434
+     ],
+     "inference_s": 0.711,
+     "peak_mem_gb": 5.83,
+     "orbit_coverage": 0.788,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/120bcaa0d1e1d3a1f091584524fb43dc",
+     "ply_bytes": 3594675
+    },
+    {
+     "key": "pi3x",
+     "label": "Pi3X",
+     "kind": "points",
+     "scale": "metric (approx.)",
+     "file": "data/meerkat/pi3x.glb",
+     "bytes": 4893516,
+     "n": 244609,
+     "n_full": 244609,
+     "bbox": [
+      [
+       -0.5807210803031921,
+       -0.7805600762367249,
+       2.593545913696289
+      ],
+      [
+       0.6005634665489197,
+       0.7565571069717407,
+       3.2908935546875
+      ]
+     ],
+     "lscale": [
+      -6.298032582605925,
+      -6.059899415126781
+     ],
+     "f_over_w": 2.4359381198883057,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 23.2,
+     "median_depth": 2.83,
+     "disp_range": [
+      0.8687,
+      1.0636
+     ],
+     "proc_res": [
+      574,
+      434
+     ],
+     "inference_s": 0.956,
+     "peak_mem_gb": 6.26,
+     "orbit_coverage": 0.816,
+     "timing": "inference",
+     "note": "Pi3X with metric head; multimodal conditioning off (keeping it on gives identical results). With one image the metric factor is almost constant (0.281–0.287 across all 7 test images), so its metric depth is close to a fixed rescale: the aerial canyon comes out ~5.6 m deep.",
+     "url": "/_blob/3d58c81f0598d39087ad40af654c722c",
+     "ply_bytes": 3736920
+    },
+    {
+     "key": "vggt",
+     "label": "VGGT-1B",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/meerkat/vggt.glb",
+     "bytes": 3890796,
+     "n": 194473,
+     "n_full": 194473,
+     "bbox": [
+      [
+       -0.3990304470062256,
+       -0.3816821575164795,
+       0.8487308025360107
+      ],
+      [
+       0.39508968591690063,
+       0.3608964681625366,
+       1.2424447536468506
+      ]
+     ],
+     "lscale": [
+      -6.682509358792541,
+      -6.301415182226682
+     ],
+     "f_over_w": 1.2963495254516602,
+     "fy_over_fx": 1.3307219743728638,
+     "hfov_deg": 42.2,
+     "median_depth": 0.957,
+     "disp_range": [
+      0.7822,
+      1.0781
+     ],
+     "proc_res": [
+      518,
+      392
+     ],
+     "inference_s": 0.736,
+     "peak_mem_gb": 7.4,
+     "orbit_coverage": 0.778,
+     "timing": "inference",
+     "note": "On portrait input it predicts the same field of view horizontally and vertically (fy/fx ≈ 1.33), so the reconstruction comes out about a third too wide.",
+     "url": "/_blob/d2d13fec527a9432bf2931ae6d0750cb",
+     "ply_bytes": 2985105
+    },
+    {
+     "key": "vggt_omega",
+     "label": "VGGT-Ω",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/meerkat/vggt_omega.glb",
+     "bytes": 5110604,
+     "n": 255463,
+     "n_full": 255463,
+     "bbox": [
+      [
+       -0.1562168449163437,
+       -0.19113363325595856,
+       0.9119105339050293
+      ],
+      [
+       0.1848142445087433,
+       0.18293194472789764,
+       1.3217939138412476
+      ]
+     ],
+     "lscale": [
+      -7.728033080432959,
+      -7.356829887845036
+     ],
+     "f_over_w": 3.4671897888183594,
+     "fy_over_fx": 0.9981675148010254,
+     "hfov_deg": 16.4,
+     "median_depth": 0.965,
+     "disp_range": [
+      0.7441,
+      1.0389
+     ],
+     "proc_res": [
+      592,
+      448
+     ],
+     "inference_s": 0.633,
+     "peak_mem_gb": 4.82,
+     "orbit_coverage": 0.793,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/1b6e7ffaf1d4d8505caeda20cf5b4881",
+     "ply_bytes": 3898845
+    },
+    {
+     "key": "da3",
+     "label": "DA3-Nested",
+     "kind": "points",
+     "scale": "metric",
+     "file": "data/meerkat/da3.glb",
+     "bytes": 3707156,
+     "n": 185291,
+     "n_full": 185291,
+     "bbox": [
+      [
+       -0.37046757340431213,
+       -0.4948537349700928,
+       1.6633864641189575
+      ],
+      [
+       0.3760518729686737,
+       0.41599029302597046,
+       2.19655179977417
+      ]
+     ],
+     "lscale": [
+      -6.688791307324819,
+      -6.410757992818744
+     ],
+     "f_over_w": 2.6513543128967285,
+     "fy_over_fx": 1.015104055404663,
+     "hfov_deg": 21.4,
+     "median_depth": 1.889,
+     "disp_range": [
+      0.8819,
+      1.1272
+     ],
+     "proc_res": [
+      504,
+      378
+     ],
+     "inference_s": 1.047,
+     "peak_mem_gb": 7.34,
+     "orbit_coverage": 0.796,
+     "timing": "inference",
+     "note": "Lowest 2% confidence + sky mask removed (the GLB exporter's adaptive threshold cuts holes).",
+     "url": "/_blob/ccd1dfae74b2203b2efbf6ff2e797037",
+     "ply_bytes": 2800695
+    },
+    {
+     "key": "moge",
+     "label": "MoGe-L",
+     "kind": "points",
+     "scale": "affine-invariant (relative)",
+     "file": "data/meerkat/moge.glb",
+     "bytes": 12001340,
+     "n": 600000,
+     "n_full": 2726593,
+     "bbox": [
+      [
+       -0.7075021266937256,
+       -0.8397150635719299,
+       1.5251787900924683
+      ],
+      [
+       0.6322298645973206,
+       0.7566935420036316,
+       2.6763668060302734
+      ]
+     ],
+     "lscale": [
+      -6.800380418121274,
+      -6.238031873477981
+     ],
+     "f_over_w": 1.5209739208221436,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 36.4,
+     "median_depth": 1.811,
+     "disp_range": [
+      0.6882,
+      1.1071
+     ],
+     "proc_res": [
+      1912,
+      1440
+     ],
+     "inference_s": 1.392,
+     "peak_mem_gb": 2.49,
+     "orbit_coverage": 0.791,
+     "timing": "inference",
+     "note": "Full-resolution point map, subsampled for the web viewer (splats enlarged to compensate).",
+     "url": "/_blob/49136d52105a3a3544966edfdcd0937a",
+     "ply_bytes": 41299381
+    },
+    {
+     "key": "ml_sharp",
+     "label": "ML-Sharp (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/meerkat/ml_sharp.glb",
+     "bytes": 23594312,
+     "n": 1179648,
+     "n_full": 1179648,
+     "bbox": [
+      [
+       -1.0492817163467407,
+       -1.5603296756744385,
+       0.5332847833633423
+      ],
+      [
+       1.3285125494003296,
+       1.51157808303833,
+       2.6488826274871826
+      ]
+     ],
+     "lscale": [
+      -10.658197445416873,
+      -3.929772396953152
+     ],
+     "f_over_w": 1.1525460481643677,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 46.9,
+     "median_depth": 0.628,
+     "disp_range": [
+      0.6745,
+      1.0701
+     ],
+     "proc_res": [
+      1912,
+      1440
+     ],
+     "inference_s": 5.147,
+     "peak_mem_gb": 6.95,
+     "orbit_coverage": 0.929,
+     "timing": "inference",
+     "note": "Focal from EXIF or Sharp's 30 mm prior. Large floaters appear once the camera leaves the input view.",
+     "url": "/_blob/6341ae840bb4d74cbd696075c199381d",
+     "ply_bytes": 66061086
+    },
+    {
+     "key": "infinisplat",
+     "label": "InfiniSplat (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/meerkat/infinisplat.glb",
+     "bytes": 24001360,
+     "n": 1200000,
+     "n_full": 1467039,
+     "bbox": [
+      [
+       -0.5420790910720825,
+       -0.4704541265964508,
+       0.39252573251724243
+      ],
+      [
+       0.41108641028404236,
+       0.4837069511413574,
+       1.2197659015655518
+      ]
+     ],
+     "lscale": [
+      -10.869852672234924,
+      -4.128517322451933
+     ],
+     "f_over_w": 1.1525461673736572,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 46.9,
+     "median_depth": 0.58,
+     "disp_range": [
+      0.5344,
+      1.3575
+     ],
+     "proc_res": [
+      1152,
+      1536
+     ],
+     "inference_s": 32.63,
+     "peak_mem_gb": null,
+     "orbit_coverage": 0.888,
+     "timing": "wall incl. load",
+     "note": "Time is wall clock including model load (runs through the repo CLI). Fixed 1536×1152 inference size.",
+     "url": "/_blob/6e26e9f1582d37edf15aad9796db434e",
+     "ply_bytes": 82154982
+    }
+   ]
+  },
+  {
+   "stem": "ghibli_room",
+   "title": "Anime room",
+   "desc": "Painted, out of distribution",
+   "source": "InfiniSplat examples",
+   "image": "data/ghibli_room/input.jpg",
+   "width": 1800,
+   "height": 1080,
+   "grid": "data/ghibli_room/grid.jpg",
+   "video": "data/ghibli_room/orbit_all.mp4",
+   "methods": [
+    {
+     "key": "pi3",
+     "label": "Pi3",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/ghibli_room/pi3.glb",
+     "bytes": 4567256,
+     "n": 228296,
+     "n_full": 228296,
+     "bbox": [
+      [
+       -0.7919017672538757,
+       -0.5785676836967468,
+       0.5407987833023071
+      ],
+      [
+       0.41702672839164734,
+       0.3208758234977722,
+       1.7413833141326904
+      ]
+     ],
+     "lscale": [
+      -7.058347699588763,
+      -5.88895985614003
+     ],
+     "f_over_w": 0.7321710586547852,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 68.7,
+     "median_depth": 1.193,
+     "disp_range": [
+      0.6893,
+      1.9715
+     ],
+     "proc_res": [
+      378,
+      644
+     ],
+     "inference_s": 0.794,
+     "peak_mem_gb": 5.84,
+     "orbit_coverage": 0.68,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/646a4ccece363f517e68c98270a8ef13",
+     "ply_bytes": 3603780
+    },
+    {
+     "key": "pi3x",
+     "label": "Pi3X",
+     "kind": "points",
+     "scale": "metric (approx.)",
+     "file": "data/ghibli_room/pi3x.glb",
+     "bytes": 4663832,
+     "n": 233125,
+     "n_full": 233125,
+     "bbox": [
+      [
+       -2.824986696243286,
+       -2.0872230529785156,
+       2.295973777770996
+      ],
+      [
+       1.5137227773666382,
+       1.148693323135376,
+       7.503276348114014
+      ]
+     ],
+     "lscale": [
+      -5.8017432847848935,
+      -4.617560694846645
+     ],
+     "f_over_w": 0.8847232460975647,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 58.9,
+     "median_depth": 5.105,
+     "disp_range": [
+      0.6836,
+      1.9751
+     ],
+     "proc_res": [
+      378,
+      644
+     ],
+     "inference_s": 0.988,
+     "peak_mem_gb": 6.26,
+     "orbit_coverage": 0.699,
+     "timing": "inference",
+     "note": "Pi3X with metric head; multimodal conditioning off (keeping it on gives identical results). With one image the metric factor is almost constant (0.281–0.287 across all 7 test images), so its metric depth is close to a fixed rescale: the aerial canyon comes out ~5.6 m deep.",
+     "url": "/_blob/66e1e8ebe5732fc777c118792bfede2b",
+     "ply_bytes": 3651660
+    },
+    {
+     "key": "vggt",
+     "label": "VGGT-1B",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/ghibli_room/vggt.glb",
+     "bytes": 2969616,
+     "n": 148414,
+     "n_full": 148414,
+     "bbox": [
+      [
+       -0.5233202576637268,
+       -0.39117470383644104,
+       0.44104287028312683
+      ],
+      [
+       0.2898823916912079,
+       0.22636522352695465,
+       1.3211439847946167
+      ]
+     ],
+     "lscale": [
+      -7.169433300167349,
+      -6.072322198160338
+     ],
+     "f_over_w": 0.8295788168907166,
+     "fy_over_fx": 0.9993067979812622,
+     "hfov_deg": 62.2,
+     "median_depth": 0.918,
+     "disp_range": [
+      0.699,
+      1.8981
+     ],
+     "proc_res": [
+      308,
+      518
+     ],
+     "inference_s": 0.807,
+     "peak_mem_gb": 7.28,
+     "orbit_coverage": 0.687,
+     "timing": "inference",
+     "note": "On portrait input it predicts the same field of view horizontally and vertically (fy/fx ≈ 1.33), so the reconstruction comes out about a third too wide.",
+     "url": "/_blob/04ca100c152cd36ee4598bfe0f1a62c1",
+     "ply_bytes": 2345475
+    },
+    {
+     "key": "vggt_omega",
+     "label": "VGGT-Ω",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/ghibli_room/vggt_omega.glb",
+     "bytes": 4953940,
+     "n": 247630,
+     "n_full": 247630,
+     "bbox": [
+      [
+       -0.5106451511383057,
+       -0.38783565163612366,
+       0.4225758910179138
+      ],
+      [
+       0.27368977665901184,
+       0.22236013412475586,
+       1.3759629726409912
+      ]
+     ],
+     "lscale": [
+      -7.519109303122635,
+      -6.33856909811543
+     ],
+     "f_over_w": 0.8903684616088867,
+     "fy_over_fx": 0.9976140260696411,
+     "hfov_deg": 58.6,
+     "median_depth": 0.953,
+     "disp_range": [
+      0.7022,
+      1.9565
+     ],
+     "proc_res": [
+      400,
+      656
+     ],
+     "inference_s": 0.594,
+     "peak_mem_gb": 4.81,
+     "orbit_coverage": 0.703,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/edd12e28a477925ea45c7d92153149a9",
+     "ply_bytes": 3857460
+    },
+    {
+     "key": "da3",
+     "label": "DA3-Nested",
+     "kind": "points",
+     "scale": "metric",
+     "file": "data/ghibli_room/da3.glb",
+     "bytes": 2868308,
+     "n": 143349,
+     "n_full": 143349,
+     "bbox": [
+      [
+       -2.500993251800537,
+       -1.938628911972046,
+       1.8185275793075562
+      ],
+      [
+       1.3453906774520874,
+       1.0940361022949219,
+       5.733267307281494
+      ]
+     ],
+     "lscale": [
+      -5.6320876937564,
+      -4.483829255227972
+     ],
+     "f_over_w": 0.7556753158569336,
+     "fy_over_fx": 0.9863924980163574,
+     "hfov_deg": 67.0,
+     "median_depth": 3.925,
+     "disp_range": [
+      0.6869,
+      1.9674
+     ],
+     "proc_res": [
+      308,
+      504
+     ],
+     "inference_s": 1.12,
+     "peak_mem_gb": 7.25,
+     "orbit_coverage": 0.679,
+     "timing": "inference",
+     "note": "Lowest 2% confidence + sky mask removed (the GLB exporter's adaptive threshold cuts holes).",
+     "url": "/_blob/3d8a1690a5fef0d8f7f940120de246cc",
+     "ply_bytes": 2282085
+    },
+    {
+     "key": "moge",
+     "label": "MoGe-L",
+     "kind": "points",
+     "scale": "affine-invariant (relative)",
+     "file": "data/ghibli_room/moge.glb",
+     "bytes": 12001336,
+     "n": 600000,
+     "n_full": 1918007,
+     "bbox": [
+      [
+       -1.0727957487106323,
+       -0.822547972202301,
+       0.8238394260406494
+      ],
+      [
+       0.5733117461204529,
+       0.46232104301452637,
+       2.5676355361938477
+      ]
+     ],
+     "lscale": [
+      -7.181975883181683,
+      -6.045210727445801
+     ],
+     "f_over_w": 0.807371199131012,
+     "fy_over_fx": 0.9999999403953552,
+     "hfov_deg": 63.5,
+     "median_depth": 1.788,
+     "disp_range": [
+      0.6995,
+      1.9095
+     ],
+     "proc_res": [
+      1080,
+      1800
+     ],
+     "inference_s": 1.478,
+     "peak_mem_gb": 2.48,
+     "orbit_coverage": 0.721,
+     "timing": "inference",
+     "note": "Full-resolution point map, subsampled for the web viewer (splats enlarged to compensate).",
+     "url": "/_blob/640695e9c26c1fac427d512cfa2dad69",
+     "ply_bytes": 29160181
+    },
+    {
+     "key": "ml_sharp",
+     "label": "ML-Sharp (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/ghibli_room/ml_sharp.glb",
+     "bytes": 23594312,
+     "n": 1179648,
+     "n_full": 1179648,
+     "bbox": [
+      [
+       -2.955678701400757,
+       -3.022933006286621,
+       1.414229393005371
+      ],
+      [
+       9.002955436706543,
+       1.7533564567565918,
+       25.28522300720215
+      ]
+     ],
+     "lscale": [
+      -8.903925899948694,
+      -1.6164857415187701
+     ],
+     "f_over_w": 0.8086075186729431,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 63.5,
+     "median_depth": 3.617,
+     "disp_range": [
+      0.703,
+      1.9111
+     ],
+     "proc_res": [
+      1080,
+      1800
+     ],
+     "inference_s": 5.291,
+     "peak_mem_gb": 6.95,
+     "orbit_coverage": 0.968,
+     "timing": "inference",
+     "note": "Focal from EXIF or Sharp's 30 mm prior. Large floaters appear once the camera leaves the input view.",
+     "url": "/_blob/3c1a43cffb72f698ee5973a3a16fcf1b",
+     "ply_bytes": 66061086
+    },
+    {
+     "key": "infinisplat",
+     "label": "InfiniSplat (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/ghibli_room/infinisplat.glb",
+     "bytes": 24001352,
+     "n": 1200000,
+     "n_full": 1478079,
+     "bbox": [
+      [
+       -2.6147756576538086,
+       -1.8026541471481323,
+       1.7838175296783447
+      ],
+      [
+       1.4978238344192505,
+       1.0565093755722046,
+       5.797354221343994
+      ]
+     ],
+     "lscale": [
+      -9.581672667403836,
+      -2.2109639307355935
+     ],
+     "f_over_w": 0.8086075186729431,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 63.5,
+     "median_depth": 4.303,
+     "disp_range": [
+      0.758,
+      2.1792
+     ],
+     "proc_res": [
+      1152,
+      1536
+     ],
+     "inference_s": 29.88,
+     "peak_mem_gb": null,
+     "orbit_coverage": 0.759,
+     "timing": "wall incl. load",
+     "note": "Time is wall clock including model load (runs through the repo CLI). Fixed 1536×1152 inference size.",
+     "url": "/_blob/2e55fc4c2219218704fa0405094afc60",
+     "ply_bytes": 82773222
+    }
+   ]
+  },
+  {
+   "stem": "dl3dv_street",
+   "title": "Street",
+   "desc": "Video frame, 480×270",
+   "source": "DL3DV-10K frame",
+   "image": "data/dl3dv_street/input.jpg",
+   "width": 480,
+   "height": 270,
+   "grid": "data/dl3dv_street/grid.jpg",
+   "video": "data/dl3dv_street/orbit_all.mp4",
+   "methods": [
+    {
+     "key": "pi3",
+     "label": "Pi3",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/dl3dv_street/pi3.glb",
+     "bytes": 3436636,
+     "n": 171765,
+     "n_full": 171765,
+     "bbox": [
+      [
+       -3.1357474327087402,
+       -0.7694239020347595,
+       0.21903632581233978
+      ],
+      [
+       0.9799100160598755,
+       0.4219496250152588,
+       2.7234158515930176
+      ]
+     ],
+     "lscale": [
+      -7.455034614532759,
+      -4.934630043826402
+     ],
+     "f_over_w": 0.4225601553916931,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 99.6,
+     "median_depth": 0.899,
+     "disp_range": [
+      0.5709,
+      2.7474
+     ],
+     "proc_res": [
+      378,
+      672
+     ],
+     "inference_s": 0.751,
+     "peak_mem_gb": 5.83,
+     "orbit_coverage": 0.626,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/bb2158e515d3b0e9747801e489f69ccb",
+     "ply_bytes": 2918310
+    },
+    {
+     "key": "pi3x",
+     "label": "Pi3X",
+     "kind": "points",
+     "scale": "metric (approx.)",
+     "file": "data/dl3dv_street/pi3x.glb",
+     "bytes": 3930812,
+     "n": 196474,
+     "n_full": 196474,
+     "bbox": [
+      [
+       -9.716172218322754,
+       -2.709967851638794,
+       0.86854487657547
+      ],
+      [
+       3.738412380218506,
+       1.4589787721633911,
+       9.397418022155762
+      ]
+     ],
+     "lscale": [
+      -6.108821534319024,
+      -3.727450485072562
+     ],
+     "f_over_w": 0.43602535128593445,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 97.8,
+     "median_depth": 3.282,
+     "disp_range": [
+      0.5636,
+      2.7709
+     ],
+     "proc_res": [
+      378,
+      672
+     ],
+     "inference_s": 0.958,
+     "peak_mem_gb": 6.27,
+     "orbit_coverage": 0.659,
+     "timing": "inference",
+     "note": "Pi3X with metric head; multimodal conditioning off (keeping it on gives identical results). With one image the metric factor is almost constant (0.281–0.287 across all 7 test images), so its metric depth is close to a fixed rescale: the aerial canyon comes out ~5.6 m deep.",
+     "url": "/_blob/0bb6cec6e072be319b18fc2b2cff506b",
+     "ply_bytes": 3272880
+    },
+    {
+     "key": "vggt",
+     "label": "VGGT-1B",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/dl3dv_street/vggt.glb",
+     "bytes": 2453816,
+     "n": 122624,
+     "n_full": 122624,
+     "bbox": [
+      [
+       -1.347760796546936,
+       -0.6799575090408325,
+       0.20108577609062195
+      ],
+      [
+       0.8940110802650452,
+       0.41313636302948,
+       1.4972388744354248
+      ]
+     ],
+     "lscale": [
+      -7.3086532760777825,
+      -5.301006936858746
+     ],
+     "f_over_w": 0.43473106622695923,
+     "fy_over_fx": 1.0007426738739014,
+     "hfov_deg": 98.0,
+     "median_depth": 0.798,
+     "disp_range": [
+      0.5946,
+      2.8976
+     ],
+     "proc_res": [
+      294,
+      518
+     ],
+     "inference_s": 0.727,
+     "peak_mem_gb": 7.27,
+     "orbit_coverage": 0.671,
+     "timing": "inference",
+     "note": "On portrait input it predicts the same field of view horizontally and vertically (fy/fx ≈ 1.33), so the reconstruction comes out about a third too wide.",
+     "url": "/_blob/90fc41ef8b4d678246f54adf79812f83",
+     "ply_bytes": 2284560
+    },
+    {
+     "key": "vggt_omega",
+     "label": "VGGT-Ω",
+     "kind": "points",
+     "scale": "relative",
+     "file": "data/dl3dv_street/vggt_omega.glb",
+     "bytes": 4127940,
+     "n": 206330,
+     "n_full": 206330,
+     "bbox": [
+      [
+       -2.9225282669067383,
+       -1.185675024986267,
+       0.2115652710199356
+      ],
+      [
+       0.9521514773368835,
+       0.4206569194793701,
+       2.7732653617858887
+      ]
+     ],
+     "lscale": [
+      -7.513763432607326,
+      -4.940516197701632
+     ],
+     "f_over_w": 0.42276906967163086,
+     "fy_over_fx": 0.9982740879058838,
+     "hfov_deg": 99.6,
+     "median_depth": 0.857,
+     "disp_range": [
+      0.5399,
+      2.3706
+     ],
+     "proc_res": [
+      384,
+      688
+     ],
+     "inference_s": 0.679,
+     "peak_mem_gb": 4.81,
+     "orbit_coverage": 0.654,
+     "timing": "inference",
+     "note": "",
+     "url": "/_blob/deabe192c718d90ff965a1a3eca5a51b",
+     "ply_bytes": 3883800
+    },
+    {
+     "key": "da3",
+     "label": "DA3-Nested",
+     "kind": "points",
+     "scale": "metric",
+     "file": "data/dl3dv_street/da3.glb",
+     "bytes": 2270412,
+     "n": 113454,
+     "n_full": 113454,
+     "bbox": [
+      [
+       -30.281206130981445,
+       -10.811814308166504,
+       1.3405035734176636
+      ],
+      [
+       7.4881911277771,
+       4.4610915184021,
+       27.917705535888672
+      ]
+     ],
+     "lscale": [
+      -5.376210130650236,
+      -2.339994334164429
+     ],
+     "f_over_w": 0.4312777817249298,
+     "fy_over_fx": 0.9891136288642883,
+     "hfov_deg": 98.4,
+     "median_depth": 7.531,
+     "disp_range": [
+      0.452,
+      3.1964
+     ],
+     "proc_res": [
+      280,
+      504
+     ],
+     "inference_s": 0.989,
+     "peak_mem_gb": 7.22,
+     "orbit_coverage": 0.649,
+     "timing": "inference",
+     "note": "Lowest 2% confidence + sky mask removed (the GLB exporter's adaptive threshold cuts holes).",
+     "url": "/_blob/b3ca5dfad60645ea3fb10c6a55127645",
+     "ply_bytes": 2116980
+    },
+    {
+     "key": "moge",
+     "label": "MoGe-L",
+     "kind": "points",
+     "scale": "affine-invariant (relative)",
+     "file": "data/dl3dv_street/moge.glb",
+     "bytes": 1856368,
+     "n": 92752,
+     "n_full": 92752,
+     "bbox": [
+      [
+       -5.276811122894287,
+       -1.2863495349884033,
+       0.39212334156036377
+      ],
+      [
+       1.6001145839691162,
+       0.7868053317070007,
+       5.735401630401611
+      ]
+     ],
+     "lscale": [
+      -6.6760692767109,
+      -3.9932327191613943
+     ],
+     "f_over_w": 0.4859848916530609,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 91.6,
+     "median_depth": 1.631,
+     "disp_range": [
+      0.5625,
+      2.0108
+     ],
+     "proc_res": [
+      270,
+      480
+     ],
+     "inference_s": 1.447,
+     "peak_mem_gb": 2.46,
+     "orbit_coverage": 0.641,
+     "timing": "inference",
+     "note": "Full-resolution point map, subsampled for the web viewer (splats enlarged to compensate).",
+     "url": "/_blob/92e712c9bf4cc7463ecce5899733c3c8",
+     "ply_bytes": 1722960
+    },
+    {
+     "key": "ml_sharp",
+     "label": "ML-Sharp (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/dl3dv_street/ml_sharp.glb",
+     "bytes": 23594308,
+     "n": 1179648,
+     "n_full": 1179648,
+     "bbox": [
+      [
+       -193.1587677001953,
+       -119.12228393554688,
+       2.4120278358459473
+      ],
+      [
+       40.71467208862305,
+       4.477725982666016,
+       305.44866943359375
+      ]
+     ],
+     "lscale": [
+      -7.846667291179504,
+      0.8853675377787725
+     ],
+     "f_over_w": 0.7955423593521118,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 64.3,
+     "median_depth": 12.823,
+     "disp_range": [
+      0.0504,
+      3.1039
+     ],
+     "proc_res": [
+      270,
+      480
+     ],
+     "inference_s": 5.233,
+     "peak_mem_gb": 6.92,
+     "orbit_coverage": 0.875,
+     "timing": "inference",
+     "note": "Focal from EXIF or Sharp's 30 mm prior. Large floaters appear once the camera leaves the input view.",
+     "url": "/_blob/6a99f778d9612472cf0205a80a482be2",
+     "ply_bytes": 66061086
+    },
+    {
+     "key": "infinisplat",
+     "label": "InfiniSplat (3DGS)",
+     "kind": "gaussians",
+     "scale": "metric (approx.)",
+     "file": "data/dl3dv_street/infinisplat.glb",
+     "bytes": 24001352,
+     "n": 1200000,
+     "n_full": 1484991,
+     "bbox": [
+      [
+       -122.57137298583984,
+       -68.4809341430664,
+       3.32228684425354
+      ],
+      [
+       18.365373611450195,
+       3.573418617248535,
+       188.77572631835938
+      ]
+     ],
+     "lscale": [
+      -7.887201316206673,
+      -0.012522772123262325
+     ],
+     "f_over_w": 0.795542299747467,
+     "fy_over_fx": 1.0,
+     "hfov_deg": 64.3,
+     "median_depth": 15.453,
+     "disp_range": [
+      0.0819,
+      3.3233
+     ],
+     "proc_res": [
+      1152,
+      1536
+     ],
+     "inference_s": 34.26,
+     "peak_mem_gb": null,
+     "orbit_coverage": 0.73,
+     "timing": "wall incl. load",
+     "note": "Time is wall clock including model load (runs through the repo CLI). Fixed 1536×1152 inference size.",
+     "url": "/_blob/d787f6bf0dd6a07665847ed64bfc4b94",
+     "ply_bytes": 83160294
+    }
+   ]
+  }
+ ]
+}

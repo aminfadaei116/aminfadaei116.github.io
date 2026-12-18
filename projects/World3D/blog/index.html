@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed-forward 3D blog draft</title>
+<meta name="claude:search" content="Draft of a Medium blog post about feed-forward single-image 3D reconstruction models (Pi3, VGGT, Depth Anything 3, MoGe, ML-Sharp, InfiniSplat) and their trade-offs: holes versus hallucinated content, assumed versus estimated field of view, metric scale, resolution and speed. Shown as a Medium-style reading column with figures, an orbit GIF and charts, plus a button that copies the post as rich text for pasting into Medium and download links for every figure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#242424,#e8e8e8);--mut:light-dark(#6b6b6b,#a3a3a3);--rule:light-dark(#e6e6e6,#2e2e2e);--bar:light-dark(#f7f7f5,#1b1b1b);--btn:light-dark(#1a8917,#2fb12b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Source Serif 4",Charter,Georgia,serif;overflow-x:clip}
+.bar{background:var(--bar);border-bottom:1px solid var(--rule);padding:18px max(16px,4vw);font:15px/1.5 Inter,system-ui,sans-serif}
+.bar .in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.bar p{margin:0;color:var(--mut);max-width:62ch}
+.bar b{color:var(--ink)}
+#copy{font:600 15px Inter,sans-serif;background:var(--btn);color:#fff;border:0;border-radius:999px;padding:0 22px;min-height:44px;cursor:pointer}
+#copy:focus-visible,.files button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.files{max-width:880px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.files button{font:14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer}.files button:hover{border-color:var(--ink)}.files span{align-self:center;color:var(--mut)}
+article{max-width:680px;margin:0 auto;padding:48px max(16px,4vw) 80px}
+h1{font:700 clamp(32px,5vw,42px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+.sub{font:400 22px/1.4 Inter,system-ui,sans-serif;color:var(--mut);margin:0 0 32px}
+h2{font:700 24px/1.25 Inter,system-ui,sans-serif;margin:48px 0 8px}
+p{margin:0 0 22px}
+ul,ol{margin:0 0 22px;padding-left:28px}
+li{margin-bottom:8px}
+figure{margin:36px 0}
+figure img{display:block;width:100%;height:auto;border-radius:2px}
+figcaption{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--mut);text-align:center;margin-top:10px}
+blockquote{margin:28px 0;padding-left:20px;border-left:3px solid var(--ink);font-style:italic}
+.note{font:14px/1.5 Inter,sans-serif;color:var(--mut);border-top:1px solid var(--rule);padding-top:16px;margin-top:48px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="in">
+    <p><b>Medium draft.</b> Copy puts the post on your clipboard as formatted text. Paste it into a new Medium story, then upload each image where a line in square brackets names it, with the caption below it.</p>
+    <button id="copy">Copy post for Medium</button>
+  </div>
+  <div class="files" id="files"></div>
+</div>
+
+<article id="post">
+<h1>The Input View Lies: What Single-Image 3D Models Actually Give You</h1>
+<p class="sub">I ran eight feed-forward 3D models on the same seven photos. From the original camera they all look perfect. Move the camera 30 degrees and they stop agreeing on almost everything.</p>
+
+<figure data-file="fig1_orbit.gif"><img src="figures/fig1_orbit.gif" alt="Four 3D reconstructions of a courtyard photo swinging left and right"><figcaption>One courtyard photo, four models, the same camera path. Top: point maps (Pi3X, MoGe). Bottom: 3D Gaussians (ML-Sharp, InfiniSplat).</figcaption></figure>
+
+<p>Give a photo to a modern feed-forward 3D model and about a second later you have a 3D scene. Render it from the camera that took the photo and it looks exactly like the photo.</p>
+<p>That is also the least informative way to look at it. Every model I tested passes that check, because the output is built by pushing the input pixels out along their camera rays. The decisions the model actually made (how far away each pixel is, what the camera's field of view was, what sits behind the sofa) only show up when the camera moves.</p>
+<p>So I moved it. I took eight open models, ran them on seven very different images, and rendered every output with the same renderer from the same cameras. This post is about what I saw: what each kind of model is good at, where they quietly disagree, and why I think anyone working in 3D vision should learn to use them.</p>
+
+<h2>What "feed-forward 3D" means</h2>
+<p>The classical way to get 3D from images is optimization. You run structure-from-motion (usually COLMAP) to recover the cameras, then fit a NeRF or a 3D Gaussian Splatting scene for minutes to hours. It works well, but it needs many overlapping photos and it is slow.</p>
+<p>Feed-forward models skip the optimization. A large network trained on huge amounts of images with known geometry takes the photo and predicts 3D directly, in one forward pass. One photo in, 3D out, in about a second on a modern GPU.</p>
+<p>They come in three flavours, and the flavour decides most of the trade-offs:</p>
+<ul>
+<li><strong>Point maps.</strong> The network predicts a 3D point for every pixel, in the camera's coordinate frame, and the camera intrinsics can be recovered from the point map. This is the output format DUSt3R made popular. I tested Pi3, Pi3X, VGGT-1B, VGGT-Ω and MoGe.</li>
+<li><strong>Depth plus camera.</strong> The network predicts a depth map and the intrinsics, and you unproject. I tested Depth Anything 3 (the Nested Giant-Large 1.1 checkpoint), which predicts metric depth.</li>
+<li><strong>3D Gaussians.</strong> The network predicts a full Gaussian Splatting scene (positions, sizes, orientations, colours, opacities) that you can render straight away. I tested Apple's ML-Sharp and InfiniSplat.</li>
+</ul>
+<p>Pi3, VGGT and Depth Anything 3 also accept several views of a scene. Here I gave every model a single image.</p>
+
+<h2>The setup</h2>
+<ul>
+<li><strong>Seven images:</strong> a portrait phone photo of a living room, an aerial canyon, a courtyard from ETH3D, a bedroom from ScanNet++, a stylized meerkat render, an anime-style room, and a 480×270 street frame from DL3DV.</li>
+<li><strong>Eight models</strong> with default settings, on one NVIDIA H200.</li>
+<li><strong>One coordinate frame.</strong> Every output stays in the input camera's frame, so the models never need to be aligned to each other.</li>
+<li><strong>Each model's own camera.</strong> Every output is rendered through the intrinsics that model predicted.</li>
+<li><strong>One renderer.</strong> Point maps are drawn as pixel-sized Gaussians, so gsplat renders both output types. Every point map gets the same filters: drop the least confident 2% of points and drop points on depth discontinuities.</li>
+<li><strong>Fair framing.</strong> Novel views orbit around each model's own median depth. A model that thinks the room is 1 m deep and one that thinks it is 5 m deep get framed the same way.</li>
+</ul>
+
+<h2>Same photo, different worlds</h2>
+<figure data-file="fig2_input_vs_moved.png"><img src="figures/fig2_input_vs_moved.png" alt="Four reconstructions of a living room, from the input camera and from a moved camera"><figcaption>Top: from the input camera, every model reproduces the photo. Bottom: the camera pulled back and rotated 30°.</figcaption></figure>
+<p>The top row is the check everyone runs, and all four models pass it. The bottom row is where they split up. Pi3X gives a tidy room with clean walls and floor. VGGT-1B gives a similar room that is too wide for its height (more on that below). ML-Sharp surrounds the room with a fringe of large, loose splats that you never see from the input camera. InfiniSplat sits between the two.</p>
+<p>Nothing in the top row hints at any of this.</p>
+<blockquote>If you take one thing from this post: always look at a feed-forward output from a camera other than the input.</blockquote>
+
+<h2>Trade-off 1: holes or hallucination</h2>
+<p>A single photo only sees the front of things. Move the camera and you start looking at surfaces the photo never captured.</p>
+<figure data-file="fig3_holes.png"><img src="figures/fig3_holes.png" alt="Courtyard reconstructions after rotating the camera, with empty regions behind a table"><figcaption>ETH3D courtyard, camera rotated 30° to the right. The point maps leave the ground behind the table empty. ML-Sharp fills most of it in.</figcaption></figure>
+<p>A point map has exactly one point per pixel, so anything hidden in the photo simply doesn't exist. Move the camera and the table's "shadow" becomes a black hole. Across the seven images the point-map models covered 60–84% of the pixels in the ±30° views. ML-Sharp covered 85–97% on every image. InfiniSplat covered 68–89%.</p>
+<p>The Gaussian models aren't seeing more. They are guessing. ML-Sharp stretches surfaces and smears colour into the gaps, which looks convincing for small camera moves and falls apart for larger ones (the floaters in the living room). Whether that is a feature depends on what you need. For a parallax effect or a "3D photo", filled-in is better. For measurement or robotics, an honest hole beats a plausible fake surface.</p>
+<p>Gaussians also cost more. The point maps came out at 0.1–0.26 million points per image (MoGe, which returns full-resolution output, up to 2.7 million). ML-Sharp and InfiniSplat produced about 1.2 and 1.5 million Gaussians on every image, each carrying a scale, a rotation and an opacity on top of a position and a colour.</p>
+
+<h2>Trade-off 2: who decides the camera</h2>
+<p>To turn depth into 3D you need the camera's focal length. The point-map and depth models estimate it from the image. The two Gaussian models I tested don't. When the photo has no focal length in its EXIF, they fall back to a fixed default (ML-Sharp uses a 30 mm-equivalent lens).</p>
+<figure data-file="fig4_fov_chart.png"><img src="figures/fig4_fov_chart.png" alt="Dot plot of the horizontal field of view each model assumed for each image"><figcaption>The horizontal field of view each model assumed. Grey: the six point-map and depth models. Blue: ML-Sharp and InfiniSplat, which gave identical values on every image.</figcaption></figure>
+<p>The pattern is hard to miss. ML-Sharp and InfiniSplat assumed 62–64° on every landscape image and 47° on both portrait ones. That works when the photo really was taken with an ordinary lens: on the anime room and the canyon their value lands inside the other models' range. It fails when it wasn't. The ScanNet++ bedroom was shot with a wide-angle camera, and the other six models estimate 96–111° for it. For the DL3DV street frame they say 92–100°.</p>
+<figure data-file="fig5_fov_room.png"><img src="figures/fig5_fov_room.png" alt="Side views of a bedroom reconstruction from six models"><figcaption>ScanNet++ bedroom, seen from the side. With a field of view 35–50° narrower than the other models estimate, the Gaussian models build a narrower, deeper room.</figcaption></figure>
+<p>A wrong focal length is invisible from the input view too, because every ray still passes through the right pixel. But it bends the whole scene. Squeeze a wide-angle photo into a 62° frustum and the room comes out narrow and deep, with the walls meeting at the wrong angle.</p>
+<p>The estimating models don't always agree with each other either. On the meerkat close-up they range from 16° (VGGT-Ω) to 42° (VGGT-1B). That image is a render with no real camera behind it, so there is no right answer, and the spread shows how much the models are guessing.</p>
+<p>If you know your camera's intrinsics, check whether the model lets you pass them in. If you don't, prefer a model that estimates them over one that assumes them.</p>
+
+<h2>Trade-off 3: metric scale is a claim, not a guarantee</h2>
+<p>Relative models (Pi3, VGGT, MoGe) give you shape up to an unknown scale. Metric models (Depth Anything 3, Pi3X, and the two Gaussian models, which output roughly metric scenes) promise real units. I compared the median depth each metric model predicted for each image.</p>
+<figure data-file="fig6_scale_chart.png"><img src="figures/fig6_scale_chart.png" alt="Dot plot of the median depth four metric models predicted for each image, on a log scale"><figcaption>Median depth predicted by the four metric models, on a log scale. The number on the right is the largest prediction divided by the smallest.</figcaption></figure>
+<p>On the indoor scenes they agree within a factor of 1.4–2.9. On the street frame they range from 3.3 m to 15.5 m. On the aerial canyon, a landscape obviously far bigger than a few metres, all four agree on about 6 m. They agree with each other and they are all wrong, probably because nothing like that view is in their training data.</p>
+<p>One more detail. Pi3X computes its metric output as its relative point map times a predicted scale factor. Across all seven images that factor stayed between 0.281 and 0.287, so on these images Pi3X's "metric" depth is close to a fixed rescaling of its relative depth. I'd test it on your own data before trusting its scale.</p>
+<p>Metric scale is valuable when it is right: you can place a robot in the scene or measure a table. Check it against one thing whose size you know before you rely on it.</p>
+
+<h2>Trade-off 4: resolution and speed</h2>
+<p>Timings on one H200, inference only, model already loaded:</p>
+<ul>
+<li>Pi3, Pi3X, VGGT-1B, VGGT-Ω and Depth Anything 3: 0.6–1.1 s</li>
+<li>MoGe: 1.4–2.3 s</li>
+<li>ML-Sharp: 4.6–6.0 s</li>
+<li>InfiniSplat: 30–49 s, but that includes loading the model because I ran it through its command-line demo, so it isn't comparable</li>
+</ul>
+<p>Peak GPU memory, where I measured it, ranged from 2.5 GB (MoGe) to 7.4 GB.</p>
+<p>Resolution matters more than speed. Pi3, VGGT and Depth Anything 3 shrink the input so its long side is roughly 500–690 pixels, because a transformer's cost grows with the number of patches. MoGe and ML-Sharp return output at the full input resolution, and InfiniSplat works at a fixed 1536×1152. If you need thin structures or fine texture from one image, that difference shows up straight away.</p>
+
+<h2>Trade-off 5: aspect ratio and unusual inputs</h2>
+<figure data-file="fig7_vggt_portrait.png"><img src="figures/fig7_vggt_portrait.png" alt="Side views of the living room from Pi3, VGGT-1B and VGGT-Omega"><figcaption>Living room, seen from the side. On this portrait photo VGGT-1B predicts a 77° horizontal field of view, against 57–62° for the others.</figcaption></figure>
+<p>On both portrait images, VGGT-1B predicted the same field of view horizontally as vertically. Its vertical angle matches the other models. Its horizontal angle is too wide, which shows up as fy/fx = 1.33 (the photo's 4:3 aspect ratio) and makes the room about a third too wide. On all five landscape images its fy/fx was about 1.00. VGGT-Ω and the other models don't do this.</p>
+<p>One caveat: VGGT's own loader centre-crops portrait images. I skipped that crop to keep the whole frame, so with the default loader you would lose part of the photo instead.</p>
+<figure data-file="fig8_meerkat.png"><img src="figures/fig8_meerkat.png" alt="A stylized meerkat render and five side views of its reconstructions"><figcaption>A stylized meerkat close-up, seen from the side. Same input, five different ideas of depth and thickness.</figcaption></figure>
+<p>Stylized and synthetic images are where the models drift furthest apart. On the meerkat render each one makes its own call about how far the animal sits behind the wall and how thick the wall is. ML-Sharp turns the wall into a thick slab of splats, and InfiniSplat smears the meerkat along the viewing direction. From the input view, every one of them looks right.</p>
+<p>The anime room went better than I expected: every model produced a believable room, and the Gaussian models' default lens happened to match.</p>
+
+<h2>Why you should learn to use them</h2>
+<ol>
+<li><strong>They are fast enough to be a building block.</strong> At about a second per image you can run them over a whole dataset, inside a robot's loop or in an app. An optimization pipeline can't do that.</li>
+<li><strong>They are becoming the front end of other systems.</strong> People use them to initialise Gaussian Splatting optimization, to replace structure-from-motion for camera estimation, and as a geometry signal for video and world models. If you work anywhere near 3D, you will run into them in someone's pipeline.</li>
+<li><strong>The skill is not running them. It is knowing what they assume.</strong> Every model makes silent choices about focal length, scale and what lies behind objects. Those choices are invisible from the input view, and they decide whether the output is usable.</li>
+</ol>
+
+<h2>How to pick one</h2>
+<ul>
+<li><strong>You need the intrinsics, or the lens is unusual:</strong> a model that estimates them (Pi3, VGGT-Ω, MoGe, Depth Anything 3), or pass known intrinsics if the model accepts them.</li>
+<li><strong>You want a good-looking result for small camera moves</strong> (3D photos, parallax): a Gaussian model like ML-Sharp, keeping the camera close to the original.</li>
+<li><strong>You need metric units:</strong> Depth Anything 3 or Pi3X, then check the scale against something you know.</li>
+<li><strong>You need fine detail from one image:</strong> a full-resolution model (MoGe, ML-Sharp).</li>
+<li><strong>You need speed:</strong> VGGT-Ω and Pi3 ran in under a second.</li>
+<li><strong>You have several photos of the scene:</strong> Pi3, VGGT and Depth Anything 3 take multiple views, which I didn't test here.</li>
+</ul>
+
+<h2>If you run your own comparison</h2>
+<ul>
+<li>Render every output with the same renderer.</li>
+<li>Keep each output in the input camera's frame and render it with its own predicted intrinsics. The input view then becomes a sanity check: if it doesn't reproduce the photo, your pipeline has a bug.</li>
+<li>Normalise by each model's median depth before moving the camera, so differences in scale don't change the framing.</li>
+<li>Report how much of a novel view is covered separately from how good it looks. Coverage counts holes; it says nothing about correctness.</li>
+<li>Compare the predicted field of view with the EXIF focal length whenever you have it.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>This is seven images, one run each, default settings and no comparison against ground truth. ScanNet++, ETH3D and DL3DV do come with ground truth, and a proper benchmark would use it. The point here was to look at how the models behave, not to rank them.</p>
+<p>The input view will always look right. Move the camera.</p>
+
+<p class="note">Models: Pi3 and Pi3X, VGGT-1B, VGGT-Ω, Depth Anything 3 (Nested Giant-Large 1.1), MoGe (ViT-L), ML-Sharp, InfiniSplat. Rendering with gsplat. All runs on one NVIDIA H200.</p>
+</article>
+
+<script>
+{
+const post = document.getElementById('post');
+const figs = [...post.querySelectorAll('figure')];
+const files = document.getElementById('files');
+files.textContent = 'Figures are in the post below; right-click an image to save it.';
+(async () => {
+  const dl = await window.claude?.use?.('downloads');
+  if (!dl) return;
+  files.innerHTML = '<span>Save figures:</span>' + figs.map(f => '<button data-f="' + f.dataset.file + '">' + f.dataset.file + '</button>').join('');
+  files.addEventListener('click', async e => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    const name = btn.dataset.f, was = btn.textContent;
+    try {
+      const blob = await (await fetch('figures/' + name)).blob();
+      await dl.save({filename: name, data: blob});
+      btn.textContent = name + ' ✓';
+    } catch (err) {
+      btn.textContent = err && err.code === 'declined' ? was : name + ' (could not save)';
+      if (err && ['unavailable','not_granted','capability_disabled','capability_removed','host_unavailable'].includes(err.code)) files.textContent = 'Saving is not available here; right-click an image to save it.';
+    }
+  });
+})();
+function mediumHTML(){
+  const c = post.cloneNode(true);
+  c.querySelector('.note')?.remove();
+  for (const f of c.querySelectorAll('figure')){
+    const p = document.createElement('p'); const b = document.createElement('strong');
+    b.textContent = '[Image: upload ' + f.dataset.file + ']'; p.append(b);
+    const cap = document.createElement('p'); const i = document.createElement('em');
+    i.textContent = 'Caption: ' + f.querySelector('figcaption').textContent; cap.append(i);
+    f.replaceWith(p, cap);
+  }
+  const sub = c.querySelector('.sub'); if (sub){ const h = document.createElement('h3'); h.textContent = sub.textContent; sub.replaceWith(h); }
+  return c;
+}
+document.getElementById('copy').addEventListener('click', async e => {
+  const c = mediumHTML(), html = c.innerHTML, text = c.innerText || c.textContent;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type: 'text/html'}), 'text/plain': new Blob([text], {type: 'text/plain'})})]);
+    e.target.textContent = 'Copied';
+  } catch (err) {
+    const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-9999px'; box.append(c); document.body.append(box);
+    const r = document.createRange(); r.selectNodeContents(c); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    const ok = document.execCommand('copy'); s.removeAllRanges(); box.remove();
+    e.target.textContent = ok ? 'Copied' : 'Select the post text and copy it';
+  }
+  setTimeout(() => e.target.textContent = 'Copy post for Medium', 2500);
+});
+}
+</script>
+</body>
+</html>
