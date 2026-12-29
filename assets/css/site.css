@@ -64,15 +64,18 @@
 .blog-permalink { margin-left: auto; color: #b0bac5 !important; padding: 0.15rem 0.3rem; }
 .blog-permalink:hover { color: #03a9f4 !important; }
 
-/* Topic colours: text, and gradient for generated covers */
-.topic-video       { --c1: #7b2ff7; --c2: #f107a3; }
-.topic-3d          { --c1: #0f9b8e; --c2: #3fd0c9; }
-.topic-vision      { --c1: #1565c0; --c2: #42a5f5; }
-.topic-llm         { --c1: #e65100; --c2: #ffb300; }
-.topic-autonomy    { --c1: #2e7d32; --c2: #9ccc65; }
-.topic-foundations { --c1: #37474f; --c2: #78909c; }
-.topic-projects    { --c1: #c62828; --c2: #ff7043; }
-.blog-cover--generated { background: linear-gradient(135deg, var(--c1), var(--c2)); }
+/* Topic colours: muted ink colour plus a pale tint for generated covers */
+.topic-video       { --c1: #6a4c93; --bg: #f2eff7; }
+.topic-3d          { --c1: #2a7f75; --bg: #ebf4f2; }
+.topic-vision      { --c1: #2f6690; --bg: #ecf2f7; }
+.topic-llm         { --c1: #a85d1c; --bg: #f8f0e7; }
+.topic-autonomy    { --c1: #4f7d3a; --bg: #eff4eb; }
+.topic-foundations { --c1: #4a5563; --bg: #eff1f3; }
+.topic-projects    { --c1: #a23b3b; --bg: #f7eded; }
+.blog-cover--generated { background: var(--bg); color: var(--c1); }
+.blog-cover--generated:hover { color: var(--c1); }
+.blog-cover--generated i { opacity: 0.55; }
+.blog-cover--generated span { opacity: 0.8; }
 .blog-topic { color: var(--c1); }
 
 /* ---------- Pagination ---------- */
@@ -94,3 +97,74 @@
 @media (min-width: 641px) { .blog-grid--latest { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
 .blog-grid--latest .blog-title { font-size: 0.95rem; }
 .blog-grid--latest { margin-bottom: 2.5rem; }
+
+/* =====================================================================
+   Site-wide refinements: quieter cards, neutral badges, flatter CV.
+   ===================================================================== */
+
+/* Body copy: left-aligned (justified text leaves gaps between words) */
+.content .text-justify { text-align: left !important; }
+
+/* Social icons in the landing-page navbar: one colour, accent on hover */
+.contact-icon a i { color: #4a5563 !important; transition: color 0.15s; }
+.contact-icon a:hover i { color: #0288d1 !important; }
+
+/* Section headings inside pages ("Deep Learning / Computer Vision", ...) */
+.content h3 > nobr > em {
+  color: #1f2d3d; font-size: 1.15rem; font-weight: 500; letter-spacing: 0.01em;
+}
+.content h3.mt-4 { margin-top: 2.25rem !important; padding-bottom: 0.4rem; border-bottom: 1px solid #e6eaee; }
+
+/* Project and presentation cards: same look as the blog cards */
+.project-card .card, .project-card2 .card {
+  border: 1px solid #e6eaee; border-radius: 10px; overflow: hidden; box-shadow: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.project-card .card:hover, .project-card2 .card:hover {
+  box-shadow: 0 6px 20px rgba(20, 40, 60, 0.10); transform: translateY(-2px);
+}
+.project-card .card-img-top, .project-card2 .card-img-top {
+  width: 100%; height: auto !important; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0;
+  border-bottom: 1px solid #eef1f4;
+}
+.project-card2 .card-img-top { aspect-ratio: 16 / 9; }
+.project-card .card-body, .project-card2 .card-body { padding: 0.9rem 1rem 1rem; }
+.project-card .card-title, .project-card2 .card-title {
+  color: #1f2d3d; font-size: 1.02rem; font-weight: 500; line-height: 1.35; margin-bottom: 0.4rem;
+}
+.project-card .card-text { color: #5f6b7a; font-size: 0.86rem; line-height: 1.5; margin-bottom: 0.6rem; }
+.project-card .card-body > .row, .project-card2 .card-body > .row { margin: 0 !important; gap: 0.3rem; }
+
+/* Presentations: two columns instead of full-width thumbnails */
+@media (min-width: 576px) { .project-card2 { flex: 0 0 50%; max-width: 50%; } }
+
+/* Link badges (Code, Data, arXiv, Abstract, Video, ...): neutral outline pills */
+.content a.badge.waves-effect {
+  background: #fff !important; color: #3c4858 !important; border: 1px solid #d5dbe1;
+  box-shadow: none !important; border-radius: 999px; font-weight: 400 !important;
+  font-size: 0.74rem; padding: 0.22rem 0.6rem; margin-right: 0.2rem !important; transition: border-color 0.15s, background-color 0.15s;
+}
+.content a.badge.waves-effect:hover { border-color: #03a9f4; background: #f2f9fd !important; color: #0277bd !important; }
+
+/* Venue badges on Publications: flat, light */
+.abbr .badge {
+  background: #e8f4fb !important; color: #0277bd !important; box-shadow: none !important;
+  border-radius: 4px; font-weight: 500 !important; letter-spacing: 0.02em;
+}
+.bibliography .title { color: #1f2d3d; }
+.bibliography-year { color: #c3cbd4; font-weight: 300; }
+
+/* Date badges (CV, News): plain, no shadow */
+.cv .badge, .news .badge.date {
+  background: #eef3f7 !important; color: #3c4858 !important; box-shadow: none !important;
+  font-weight: 500 !important; border-radius: 4px; letter-spacing: 0.02em;
+}
+
+/* CV: hairline boxes instead of raised cards */
+.cv .card { box-shadow: none !important; border: 1px solid #e6eaee; border-radius: 10px; }
+.cv .card-title { color: #1f2d3d; font-size: 1.35rem; font-weight: 400; }
+
+/* Equal-height cards in each row (Projects, Presentations).
+   The browser moves .card out of the wrapping <a> (links can't nest), so .card is a direct child. */
+.project-card, .project-card2 { display: flex; flex-direction: column; }
+.project-card > .card, .project-card2 > .card { flex: 1; }

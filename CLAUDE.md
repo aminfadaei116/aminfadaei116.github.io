@@ -41,7 +41,7 @@ On the `src` branch:
 
 ## CSS / styling
 
-Custom styles go in `assets/css/style.css`. The stack is Bootstrap 4 + MDB + FontAwesome + Academicons. `assets/css/main.css` is compiled Bootstrap — don't edit it directly.
+Custom styles go in `assets/css/site.css` (loaded after main.css on every page). The stack is Bootstrap 4 + MDB + FontAwesome + Academicons. `assets/css/main.css` is compiled Bootstrap — don't edit it directly.
 
 ## Blog page (static, on `master`)
 
