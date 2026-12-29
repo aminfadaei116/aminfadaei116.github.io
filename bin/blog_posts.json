@@ -152,7 +152,7 @@
    "date": "2026-10-12",
    "topic": "foundations",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/rope-part-2.jpg",
    "links": []
   },
   {
@@ -162,7 +162,7 @@
    "date": "2026-10-10",
    "topic": "foundations",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/rope-1d-2d.jpg",
    "links": []
   },
   {
@@ -172,7 +172,7 @@
    "date": "2026-08-20",
    "topic": "foundations",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/transformers-module-by-module.jpg",
    "links": []
   },
   {
@@ -182,7 +182,7 @@
    "date": "2026-08-08",
    "topic": "vision",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/sam.jpg",
    "links": []
   },
   {
@@ -192,7 +192,7 @@
    "date": "2026-08-03",
    "topic": "3d",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/per-scene-vs-feed-forward.jpg",
    "links": []
   },
   {
@@ -202,7 +202,7 @@
    "date": "2026-08-01",
    "topic": "llm",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/kv-caching.jpg",
    "links": []
   },
   {
@@ -212,7 +212,7 @@
    "date": "2026-07-28",
    "topic": "vision",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/v-jepa-2.jpg",
    "links": []
   },
   {
@@ -222,7 +222,7 @@
    "date": null,
    "topic": "llm",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/audio-llms.jpg",
    "links": []
   },
   {
@@ -232,7 +232,7 @@
    "date": null,
    "topic": "vision",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/dino.jpg",
    "links": []
   },
   {
@@ -242,7 +242,7 @@
    "date": null,
    "topic": "video",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/real-time-video-generation.jpg",
    "links": []
   },
   {
@@ -252,7 +252,7 @@
    "date": null,
    "topic": "autonomy",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/self-driving-stack.jpg",
    "links": []
   },
   {
@@ -262,7 +262,7 @@
    "date": null,
    "topic": "llm",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/lora-llm.jpg",
    "links": []
   },
   {
@@ -272,7 +272,7 @@
    "date": null,
    "topic": "llm",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/lora-vlm.jpg",
    "links": []
   },
   {
@@ -282,7 +282,7 @@
    "date": null,
    "topic": "video",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/self-forcing.jpg",
    "links": []
   },
   {
@@ -292,7 +292,7 @@
    "date": null,
    "topic": "video",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/dmd.jpg",
    "links": []
   },
   {
@@ -302,7 +302,7 @@
    "date": null,
    "topic": "autonomy",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/jepa.jpg",
    "links": []
   },
   {
@@ -312,7 +312,7 @@
    "date": null,
    "topic": "llm",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/qwen3-vl.jpg",
    "links": []
   },
   {
@@ -322,7 +322,7 @@
    "date": null,
    "topic": "foundations",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/memory-reduction.jpg",
    "links": []
   },
   {
@@ -332,7 +332,7 @@
    "date": null,
    "topic": "autonomy",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/world-models.jpg",
    "links": []
   },
   {
@@ -342,7 +342,7 @@
    "date": null,
    "topic": "video",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/vbench.jpg",
    "links": []
   },
   {
@@ -352,7 +352,7 @@
    "date": null,
    "topic": "vision",
    "summary": null,
-   "cover": null,
+   "cover": "/assets/img/blog/vit-vs-cnn.jpg",
    "links": []
   }
  ]

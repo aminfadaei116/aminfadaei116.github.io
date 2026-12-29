@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=block" rel="stylesheet">
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+  html,body{margin:0;background:#f8f7f4}
+  svg{display:block}
+  text{font-family:'Patrick Hand',cursive}
+</style></head>
+<body>
+<svg id="s" width="1200" height="675" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const id = location.hash.slice(1);
+const svg = document.getElementById('s');
+const rc = rough.svg(svg);
+const INK = '#2b2d33', MUTE = '#8a8f98';
+let seed = 1;
+const R = (o={}) => Object.assign({stroke: INK, strokeWidth: 2.2, roughness: 1.1, bowing: 0.8, seed: seed++}, o);
+const add = n => svg.appendChild(n);
+
+function txt(x, y, s, size=30, color=INK, anchor='middle', weight=400) {
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('font-size', size);
+  t.setAttribute('fill', color); t.setAttribute('text-anchor', anchor); t.setAttribute('dominant-baseline', 'middle');
+  t.setAttribute('font-weight', weight); t.textContent = s; add(t);
+}
+function box(x, y, w, h, label, o={}) {
+  add(rc.rectangle(x, y, w, h, R({fill: o.fill, fillStyle: o.fs || 'solid', stroke: o.stroke || INK, strokeWidth: o.sw || 2.2})));
+  if (label) txt(x + w/2, y + h/2 + (o.dy||0), label, o.size || 28, o.color || INK);
+}
+function circ(cx, cy, d, o={}) { add(rc.circle(cx, cy, d, R({fill: o.fill, fillStyle: o.fs || 'solid', stroke: o.stroke || INK}))); if (o.label) txt(cx, cy, o.label, o.size||26, o.color||INK); }
+function line(x1, y1, x2, y2, o={}) { add(rc.line(x1, y1, x2, y2, R({stroke: o.stroke || INK, strokeWidth: o.sw || 2.2, strokeLineDash: o.dash}))); }
+function arrow(x1, y1, x2, y2, o={}) {
+  line(x1, y1, x2, y2, o);
+  const a = Math.atan2(y2 - y1, x2 - x1), L = o.head || 16;
+  line(x2, y2, x2 - L*Math.cos(a - 0.45), y2 - L*Math.sin(a - 0.45), o);
+  line(x2, y2, x2 - L*Math.cos(a + 0.45), y2 - L*Math.sin(a + 0.45), o);
+}
+function path(d, o={}) { add(rc.path(d, R({stroke: o.stroke || INK, fill: o.fill, fillStyle: o.fs || 'solid', strokeWidth: o.sw || 2.2}))); }
+function grid(x, y, cols, rows, c, o={}) {
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const f = o.fillFn ? o.fillFn(i, j) : o.fill;
+    add(rc.rectangle(x + i*c, y + j*c, c, c, R({fill: f, fillStyle: 'solid', strokeWidth: o.sw || 1.6, roughness: 0.8})));
+    if (o.labelFn) { const l = o.labelFn(i, j); if (l) txt(x + i*c + c/2, y + j*c + c/2, l, o.size || 18, o.color || INK); }
+  }
+}
+function caption(s, color=MUTE) { txt(600, 630, s, 26, color); }
+
+// Topic accents (pale fill, ink)
+const P = {video:['#e9e3f3','#6a4c93'], d3:['#dcefeb','#2a7f75'], vis:['#dfeaf4','#2f6690'], llm:['#f6e6d4','#a85d1c'], auto:['#e4efdc','#4f7d3a'], found:['#e6e9ed','#4a5563']};
+
+const covers = {
+  'vit-vs-cnn'() { const [f,c]=P.vis;
+    txt(300, 70, 'Vision Transformer', 34, c); txt(900, 70, 'CNN', 34, c);
+    grid(110, 130, 4, 4, 70, {fillFn:(i,j)=>(i+j)%2?f:'#fff'});
+    arrow(410, 270, 470, 270);
+    for (let k=0;k<6;k++) box(490, 120+k*50, 70, 38, '', {fill: k%2?f:'#fff', sw:1.8});
+    txt(525, 440, 'tokens', 24, MUTE);
+    grid(700, 130, 5, 5, 56, {fill:'#fff'});
+    grid(700+56, 130+56, 3, 3, 56, {fill:f, sw:2.6});
+    arrow(980, 270, 1080, 270); box(1090, 225, 70, 90, '', {fill:f});
+    caption('global attention over patches  vs  local kernels sliding over pixels');
+  },
+  'vbench'() { const [f,c]=P.video;
+    txt(600, 70, 'one score is not enough', 36, c);
+    const names=['subject','background','motion','aesthetic','imaging','dynamics','layout'], h=[300,270,190,240,280,140,220];
+    line(160, 520, 1060, 520); line(160, 520, 160, 140);
+    names.forEach((n,i)=>{ const x=200+i*122; box(x, 520-h[i], 80, h[i], '', {fill: i%2?f:'#fff'}); txt(x+40, 555, n, 22, MUTE); });
+    caption('evaluating video generation along many separate dimensions');
+  },
+  'world-models'() { const [f,c]=P.auto;
+    box(120, 250, 240, 140, 'agent', {fill:'#fff', size:34});
+    box(840, 250, 240, 140, 'world model', {fill:f, size:34});
+    path('M 360 280 C 520 170, 680 170, 840 280'); arrow(820, 268, 842, 282);
+    txt(600, 180, 'action', 28, MUTE);
+    path('M 840 360 C 680 470, 520 470, 360 360'); arrow(380, 372, 358, 358);
+    txt(600, 470, 'predicted next state + reward', 28, MUTE);
+    for (let k=0;k<3;k++) box(900+k*20, 80+k*14, 140, 80, '', {fill:'#fff', sw:1.6});
+    txt(1000, 230, 'imagined rollouts', 24, c);
+    caption('learning to predict the world, then planning inside the model');
+  },
+  'memory-reduction'() { const [f,c]=P.found;
+    txt(600, 70, 'same model, less memory', 36, c);
+    const b=[['FP32',460],['FP16 / BF16',230],['INT8',115],['INT4',58]];
+    b.forEach(([n,w],i)=>{ const y=140+i*105; txt(230, y+35, n, 30, INK, 'end'); box(260, y, w*1.6, 70, '', {fill: i?f:'#fff'}); txt(280+w*1.6, y+35, (32/2**i)+' bits', 24, MUTE, 'start'); });
+    caption('post-training quantization and other ways to shrink inference memory');
+  },
+  'qwen3-vl'() { const [f,c]=P.llm;
+    box(90, 170, 220, 160, '', {fill:'#fff'}); path('M 110 310 L 170 230 L 215 280 L 250 245 L 290 310 Z', {fill:f}); circ(255, 205, 34, {fill:'#fff'});
+    box(90, 360, 220, 70, '"what is in the image?"', {fill:'#fff', size:22});
+    arrow(320, 300, 420, 300);
+    box(430, 180, 340, 240, 'Qwen3-VL', {fill:f, size:40});
+    box(640, 380, 110, 40, 'LoRA', {fill:'#fff', size:22, color:c});
+    arrow(780, 300, 880, 300);
+    box(890, 250, 240, 100, 'answer', {fill:'#fff', size:32});
+    caption('adapting a vision-language model to your own data');
+  },
+  'jepa'() { const [f,c]=P.auto;
+    box(80, 130, 150, 110, 'x', {fill:'#fff', size:40}); box(80, 410, 150, 110, 'y', {fill:'#fff', size:40});
+    arrow(235, 185, 330, 185); arrow(235, 465, 330, 465);
+    box(340, 135, 180, 100, 'encoder', {fill:f}); box(340, 415, 180, 100, 'encoder', {fill:f});
+    arrow(525, 185, 620, 185); arrow(525, 465, 620, 465);
+    circ(670, 185, 80, {fill:'#fff', label:'s(x)'}); circ(670, 465, 80, {fill:'#fff', label:'s(y)'});
+    arrow(715, 185, 800, 185); box(810, 135, 180, 100, 'predictor', {fill:'#fff'});
+    arrow(900, 240, 900, 410); circ(900, 465, 80, {fill:f, label:'ŝ(y)'});
+    line(715, 465, 855, 465, {dash:[8,8]}); txt(785, 440, '≈', 34, c);
+    caption('predict the representation, not the pixels');
+  },
+  'dmd'() { const [f,c]=P.video;
+    txt(330, 70, '50 steps', 36, c); txt(900, 70, '1 step', 36, c);
+    let x=100, y=520; for (let k=0;k<10;k++){ line(x, y, x+40, y); line(x+40, y, x+40, y-38); x+=40; y-=38; }
+    circ(100, 520, 26, {fill:'#fff'}); circ(500, 140, 30, {fill:f});
+    circ(720, 520, 26, {fill:'#fff'}); path('M 720 520 C 760 300, 900 170, 1080 150', {sw:3}); arrow(1060, 152, 1082, 150, {sw:3}); circ(1100, 150, 30, {fill:f});
+    txt(130, 570, 'noise', 24, MUTE); txt(720, 570, 'noise', 24, MUTE); txt(500, 195, 'image', 24, MUTE); txt(1100, 205, 'image', 24, MUTE);
+    caption('distribution matching distillation: a one-step student');
+  },
+  'self-forcing'() { const [f,c]=P.video;
+    txt(160, 170, 'teacher forcing', 28, c, 'start'); txt(160, 410, 'self forcing', 28, c, 'start');
+    for (let k=0;k<5;k++){ const x=160+k*180;
+      box(x, 205, 120, 90, 'GT', {fill:'#fff', size:24}); if(k<4) arrow(x+125, 250, x+175, 250);
+      box(x, 445, 120, 90, 'gen', {fill:f, size:24}); if(k<4) arrow(x+125, 490, x+175, 490); }
+    caption('train on your own rollouts, like you will at inference');
+  },
+  'lora-vlm'() { const [f,c]=P.llm;
+    box(80, 150, 170, 130, '', {fill:'#fff'}); path('M 95 265 L 150 195 L 190 240 L 235 265 Z', {fill:f});
+    for (let k=0;k<3;k++) line(90, 360+k*28, 240-k*30, 360+k*28);
+    arrow(260, 215, 360, 260); arrow(260, 390, 360, 340);
+    box(370, 220, 200, 160, '', {fill:'#fff'}); txt(470, 280, 'vision', 28); txt(470, 320, 'encoder', 28);
+    arrow(575, 300, 650, 300);
+    box(660, 170, 330, 260, 'LLM', {fill:'#fff', size:40});
+    box(690, 380, 90, 36, 'LoRA', {fill:f, size:20, color:c}); box(870, 380, 90, 36, 'LoRA', {fill:f, size:20, color:c});
+    arrow(995, 300, 1080, 300); txt(1120, 300, 'text', 28, MUTE);
+    caption('small trainable adapters on a frozen vision-language model');
+  },
+  'lora-llm'() { const [f,c]=P.llm;
+    box(110, 150, 340, 340, 'W  (frozen)', {fill:'#eef0f3', size:36});
+    txt(500, 320, '+', 60, c);
+    box(560, 150, 60, 340, 'B', {fill:f, size:30});
+    txt(655, 320, '×', 44, c);
+    box(690, 290, 340, 60, 'A', {fill:f, size:30});
+    txt(860, 230, 'rank r  ≪  d', 30, c);
+    caption('LoRA / QLoRA: train two thin matrices instead of the full weight');
+  },
+  'self-driving-stack'() { const [f,c]=P.auto;
+    const s=['sensors','perception','prediction','planning','control'];
+    s.forEach((n,i)=>{ const x=50+i*230; box(x, 250, 190, 110, n, {fill: i%2?f:'#fff', size:28}); if(i<4) arrow(x+195, 305, x+225, 305); });
+    box(500, 450, 200, 70, '', {fill:'#fff'}); path('M 540 450 L 570 410 L 650 410 L 680 450', {}); circ(545, 525, 40, {fill:INK}); circ(655, 525, 40, {fill:INK});
+    caption('a mental model of the autonomy stack');
+  },
+  'real-time-video-generation'() { const [f,c]=P.video;
+    for (let k=0;k<7;k++){ const x=90+k*150; box(x, 220, 120, 90, '', {fill: k<4?'#fff':f}); }
+    box(530, 195, 470, 140, '', {fill:'none', sw:3, stroke:c}); txt(765, 170, 'rolling window', 26, c);
+    arrow(90, 380, 1140, 380); txt(615, 410, 'time', 24, MUTE);
+    box(380, 470, 440, 90, 'interactive frame rates', {fill:'#fff', size:30});
+    caption('distillation + rolling forcing for streaming video generation');
+  },
+  'dino'() { const [f,c]=P.vis;
+    box(90, 220, 200, 200, '', {fill:'#fff'}); path('M 105 400 L 170 300 L 215 350 L 275 400 Z', {fill:f}); circ(240, 265, 40, {fill:'#fff'});
+    arrow(300, 280, 400, 200); arrow(300, 360, 400, 440);
+    box(410, 140, 130, 110, 'crop 1', {fill:'#fff', size:24}); box(410, 390, 130, 110, 'crop 2', {fill:'#fff', size:24});
+    arrow(545, 195, 630, 195); arrow(545, 445, 630, 445);
+    box(640, 140, 220, 110, 'student', {fill:f}); box(640, 390, 220, 110, 'teacher', {fill:f});
+    path('M 760 255 C 790 300, 790 340, 760 385'); arrow(770, 370, 758, 388); txt(830, 320, 'EMA', 24, c);
+    arrow(865, 195, 960, 300); arrow(865, 445, 960, 340); box(970, 270, 160, 100, 'match', {fill:'#fff'});
+    caption('self-distillation with no labels: DINO, DINOv2, DINOv3');
+  },
+  'audio-llms'() { const [f,c]=P.llm;
+    let d='M 80 320'; for (let k=0;k<26;k++){ const a=[40,90,25,120,60,100,30,80][k%8]; d+=` L ${95+k*10} ${320+(k%2?a:-a)}`; } path(d);
+    arrow(360, 320, 440, 320);
+    box(450, 250, 200, 140, '', {fill:'#fff'}); txt(550, 300, 'audio', 28); txt(550, 340, 'encoder', 28);
+    arrow(655, 320, 720, 320);
+    for (let k=0;k<4;k++) box(730+k*45, 295, 38, 50, '', {fill:f, sw:1.6});
+    arrow(915, 320, 970, 320); box(980, 250, 160, 140, 'LLM', {fill:f, size:36});
+    caption('how language models learn to listen to speech and music');
+  },
+  'v-jepa-2'() { const [f,c]=P.vis;
+    for (let k=0;k<4;k++) box(90+k*30, 160+k*30, 220, 150, '', {fill:'#fff', sw:1.8});
+    txt(290, 470, 'video clip', 26, MUTE);
+    arrow(450, 320, 540, 320);
+    box(550, 230, 240, 180, '', {fill:f});
+    txt(670, 300, 'V-JEPA 2', 32); txt(670, 345, 'encoder', 28);
+    arrow(795, 320, 880, 320);
+    for (let k=0;k<5;k++) box(890+k*48, 270+ (k%2)*10, 40, 90, '', {fill: k%2?f:'#fff', sw:1.6});
+    txt(1010, 420, 'features → probe / fine-tune', 24, MUTE);
+    caption('loading, feature extraction and fine-tuning in practice');
+  },
+  'kv-caching'() { const [f,c]=P.llm;
+    txt(120, 110, 'K cache', 30, c, 'start'); txt(120, 290, 'V cache', 30, c, 'start');
+    for (let k=0;k<7;k++){ box(120+k*95, 140, 80, 80, '', {fill: k<6?f:'#fff', sw:1.8}); box(120+k*95, 320, 80, 80, '', {fill: k<6?f:'#fff', sw:1.8}); }
+    txt(730, 240, 'new', 24, MUTE);
+    box(880, 470, 180, 90, 'new token', {fill:'#fff', size:28});
+    arrow(930, 465, 780, 410); arrow(970, 465, 770, 230);
+    txt(420, 480, 'reuse past keys and values', 28, MUTE);
+    caption('compute each token\u2019s K and V once, not every step');
+  },
+  'per-scene-vs-feed-forward'() { const [f,c]=P.d3;
+    txt(300, 80, 'per-scene optimization', 32, c); txt(900, 80, 'feed-forward', 32, c);
+    box(170, 200, 260, 160, 'optimize', {fill:f, size:32});
+    path('M 170 300 C 60 360, 60 200, 170 230'); arrow(160, 236, 174, 228); txt(300, 420, 'thousands of steps · minutes', 24, MUTE);
+    for (let k=0;k<3;k++) box(640+k*16, 190+k*16, 110, 80, '', {fill:'#fff', sw:1.6});
+    arrow(790, 250, 860, 250); box(870, 190, 170, 120, 'network', {fill:f}); arrow(1045, 250, 1100, 250);
+    path('M 1110 220 L 1150 200 L 1170 240 L 1150 290 L 1110 280 Z', {fill:'#fff'});
+    txt(900, 420, 'one forward pass · seconds', 24, MUTE);
+    line(600, 130, 600, 560, {dash:[10,10], stroke:MUTE});
+    caption('two ways to reconstruct a 3D scene');
+  },
+  'sam'() { const [f,c]=P.vis;
+    box(110, 120, 420, 400, '', {fill:'#fff'});
+    path('M 200 430 C 180 300, 280 200, 360 230 C 450 260, 470 380, 420 440 Z', {fill:f});
+    circ(330, 330, 22, {fill:c, stroke:c}); txt(330, 560, 'one click', 26, MUTE);
+    arrow(560, 320, 660, 320);
+    box(680, 140, 200, 120, '✓  clear objects', {fill:'#fff', size:26});
+    box(680, 380, 200, 120, '✗  fine structure', {fill:'#fff', size:26});
+    box(910, 140, 220, 120, 'use SAM', {fill:f, size:28}); box(910, 380, 220, 120, 'something else', {fill:'#eef0f3', size:28});
+    caption('when to use Segment Anything, and when not to');
+  },
+  'transformers-module-by-module'() { const [f,c]=P.found;
+    const s=[['embedding','#fff'],['self-attention',f],['add & norm','#fff'],['MLP',f],['add & norm','#fff']];
+    s.forEach(([n,fl],i)=>{ const y=520-i*90; box(420, y, 360, 70, n, {fill:fl, size:30}); if(i<4) arrow(600, y-2, 600, y-18); });
+    path('M 820 170 C 850 170, 850 420, 820 420'); txt(900, 300, '× N', 40, c);
+    caption('building a Transformer one module at a time');
+  },
+  'rope-1d-2d'() { const [f,c]=P.found;
+    txt(330, 80, '1D: tokens', 32, c); txt(900, 80, '2D: image patches', 32, c);
+    for (let k=0;k<4;k++){ const cx=120+k*140, cy=300; circ(cx, cy, 100, {fill:'#fff'}); const a=-k*0.6; arrow(cx, cy, cx+42*Math.cos(a), cy+42*Math.sin(a), {stroke:c, head:12}); txt(cx, cy+80, 'pos '+k, 24, MUTE); }
+    grid(740, 150, 3, 3, 110, {fillFn:(i,j)=>(i+j)%2?f:'#fff', labelFn:(i,j)=>`(${i},${j})`, size:24});
+    caption('rotary position embedding: rotate by position, keep relative offsets');
+  },
+  'rope-part-2'() { const [f,c]=P.found;
+    for (let k=3;k>=0;k--) grid(120+k*45, 160+k*40, 4, 3, 60, {fill: k? '#fff' : f, sw:1.6});
+    txt(260, 520, 'video: (t, h, w)', 30, c);
+    arrow(560, 330, 660, 330);
+    box(680, 220, 440, 220, '', {fill:'#fff'});
+    txt(900, 285, 'FLUX.2 position ids', 30, c);
+    ['t','h','w','l'].forEach((a,i)=>box(720+i*95, 330, 80, 70, a, {fill:f, size:34}));
+    caption('RoPE part 2: from 3D video grids to 4D position ids');
+  },
+};
+
+(covers[id] || (()=>txt(600, 330, 'missing cover: '+id, 40, 'red')))();
+document.fonts.ready.then(()=>document.title='ready');
+</script>
+</body></html>

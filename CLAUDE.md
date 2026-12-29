@@ -46,3 +46,4 @@ Custom styles go in `assets/css/site.css` (loaded after main.css on every page).
 ## Blog page (static, on `master`)
 
 `/blog/index.html` and the "Latest Posts" block on `index.html` are generated. To add a Medium post: add an entry at the top of `posts` in `bin/blog_posts.json`, save its cover as `assets/img/blog/<id>.jpg` (800px wide), then run `python3 bin/build_blog.py`. Blog styles live in `assets/css/site.css` (loaded on every page); pagination/filters in `assets/js/blog.js`.
+Posts without a Medium cover use hand-sketched diagrams drawn by `bin/blog_cover_sketches.html` (rough.js): open it in Chrome as `file://.../bin/blog_cover_sketches.html#<post-id>` at 1200×675, screenshot, then save as `assets/img/blog/<id>.jpg` at 800px wide.
