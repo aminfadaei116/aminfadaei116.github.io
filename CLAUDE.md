@@ -42,3 +42,7 @@ On the `src` branch:
 ## CSS / styling
 
 Custom styles go in `assets/css/style.css`. The stack is Bootstrap 4 + MDB + FontAwesome + Academicons. `assets/css/main.css` is compiled Bootstrap — don't edit it directly.
+
+## Blog page (static, on `master`)
+
+`/blog/index.html` and the "Latest Posts" block on `index.html` are generated. To add a Medium post: add an entry at the top of `posts` in `bin/blog_posts.json`, save its cover as `assets/img/blog/<id>.jpg` (800px wide), then run `python3 bin/build_blog.py`. Blog styles live in `assets/css/site.css` (loaded on every page); pagination/filters in `assets/js/blog.js`.

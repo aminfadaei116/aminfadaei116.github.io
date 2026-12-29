@@ -1,0 +1,359 @@
+{
+ "topics": {
+  "video": [
+   "Diffusion & Video",
+   "film"
+  ],
+  "3d": [
+   "3D Vision",
+   "cube"
+  ],
+  "vision": [
+   "Vision",
+   "eye"
+  ],
+  "llm": [
+   "LLMs & VLMs",
+   "comments"
+  ],
+  "autonomy": [
+   "World Models & Autonomy",
+   "globe-americas"
+  ],
+  "foundations": [
+   "ML Foundations",
+   "square-root-alt"
+  ],
+  "projects": [
+   "Build Logs",
+   "tools"
+  ]
+ },
+ "posts": [
+  {
+   "id": "gray-boxes",
+   "title": "Give Your Video Model Less 3D: Why Gray Boxes Beat Detailed Scenes",
+   "url": "https://medium.com/@aminfadaeinejad.edu/31-give-your-video-model-less-3d-why-gray-boxes-beat-detailed-scenes-dc0d7b6fbee8",
+   "date": "2026-12-29",
+   "topic": "video",
+   "summary": "If a coding agent builds the scene and a video model renders it, how much 3D should you build? Three recent benchmarks point to a surprisingly small amount.",
+   "cover": "/assets/img/blog/gray-boxes.jpg",
+   "links": []
+  },
+  {
+   "id": "vlm-personas",
+   "title": "Agreement Is Not Fidelity: What We Learned Auditing VLM Personas",
+   "url": "https://medium.com/@aminfadaeinejad.edu/30-agreement-is-not-fidelity-what-we-learned-auditing-vlm-personas-d938516c7c18",
+   "date": "2026-12-29",
+   "topic": "llm",
+   "summary": "We asked a VLM to role-play real people and rate images. Where it agreed with them, there was usually a cheaper explanation than the personas.",
+   "cover": "/assets/img/blog/vlm-personas.jpg",
+   "links": [
+    [
+     "Paper",
+     "https://arxiv.org/abs/2611.38245"
+    ]
+   ]
+  },
+  {
+   "id": "jvp",
+   "title": "The Jacobian-Vector Product: How Your Output Moves When You Nudge the Input",
+   "url": "https://medium.com/@aminfadaeinejad.edu/the-jacobian-vector-product-how-your-output-moves-when-you-nudge-the-input-a6ee4b8a822c",
+   "date": "2026-12-22",
+   "topic": "foundations",
+   "summary": "What a JVP is, how forward-mode automatic differentiation computes it without building the Jacobian, and when to choose it over a VJP in PyTorch.",
+   "cover": "/assets/img/blog/jvp.jpg",
+   "links": []
+  },
+  {
+   "id": "eight-ways-3d",
+   "title": "Eight Ways to Get 3D From One Photo: A Practical Guide to Feed-Forward Models",
+   "url": "https://medium.com/@aminfadaeinejad.edu/28-eight-ways-to-get-3d-from-one-photo-a-practical-guide-to-feed-forward-models-55c33ec77a82",
+   "date": "2026-12-18",
+   "topic": "3d",
+   "summary": "I ran eight single-image 3D models (Pi3, Pi3X, VGGT-1B, VGGT-Ω, Depth Anything 3, MoGe, ML-Sharp and InfiniSplat) on the same seven images. Here is what each one returns, where it breaks, and which one to pick.",
+   "cover": "/assets/img/blog/eight-ways-3d.jpg",
+   "links": [
+    [
+     "Interactive demo",
+     "/projects/World3D/"
+    ]
+   ]
+  },
+  {
+   "id": "magic-prompt",
+   "title": "Magic Prompt: From Plain Text to Structured JSON Captions",
+   "url": "https://medium.com/@aminfadaeinejad.edu/27-magic-prompt-from-plain-text-to-structured-json-captions-ac0b425c826c",
+   "date": "2026-12-17",
+   "topic": "video",
+   "summary": "Most text-to-image systems quietly rewrite your prompt before they generate anything. This is what that step does, with Ideogram 4.6 dev as a worked example you can actually read.",
+   "cover": "/assets/img/blog/magic-prompt.jpg",
+   "links": []
+  },
+  {
+   "id": "video-diffusion-history",
+   "title": "From Blurry Clips to Omni Models: A History of Video Diffusion",
+   "url": "https://medium.com/@aminfadaeinejad.edu/26-from-blurry-clips-to-omni-models-a-history-of-video-diffusion-ca36cfa5d835",
+   "date": "2026-12-13",
+   "topic": "video",
+   "summary": "How video generation went from one-second, 64×64 clips to 30-second films with sound, and what changed under the hood at each step.",
+   "cover": "/assets/img/blog/video-diffusion-history.jpg",
+   "links": []
+  },
+  {
+   "id": "typesafe-jev",
+   "title": "Jev Never Writes a Word: How TypeSafe’s System One Model (Probably) Works",
+   "url": "https://medium.com/@aminfadaeinejad.edu/25-jev-never-writes-a-word-how-typesafes-system-one-model-probably-works-093d02c41061",
+   "date": "2026-12-08",
+   "topic": "llm",
+   "summary": "An AI model that answers with numbers instead of text. A beginner-friendly look at how it probably works, and where the hype goes too far.",
+   "cover": "/assets/img/blog/typesafe-jev.jpg",
+   "links": []
+  },
+  {
+   "id": "minimax-h3",
+   "title": "How MiniMax H3 Works: A Technical Walkthrough",
+   "url": "https://medium.com/@aminfadaeinejad.edu/24-how-minimax-h3-works-a-technical-walkthrough-f5d47c74c09b",
+   "date": "2026-12-04",
+   "topic": "video",
+   "summary": "MiniMax H3 is a 33B dense, single-stream Transformer that uses flow matching to denoise video latents and stereo audio latents together. Every input (text, images, video clips, audio clips) goes into one packed sequence. So text-to-video, image-to-video and “edit this clip” are all the same forward pass, just with a different context.",
+   "cover": "/assets/img/blog/minimax-h3.jpg",
+   "links": []
+  },
+  {
+   "id": "camera-calibration",
+   "title": "Do You Still Need a Checkerboard? Classical vs Learned Camera Calibration in 2026",
+   "url": "https://medium.com/@aminfadaeinejad.edu/23-do-you-still-need-a-checkerboard-classical-vs-learned-camera-calibration-in-2026-13045431fbc4",
+   "date": "2026-11-20",
+   "topic": "3d",
+   "summary": "Target-based, SfM-based and feed-forward calibration explained, with a synthetic test that measures what ignoring lens distortion really costs.",
+   "cover": "/assets/img/blog/camera-calibration.jpg",
+   "links": []
+  },
+  {
+   "id": "fridge",
+   "title": "The Fridge That Watches the Door",
+   "url": "https://medium.com/@aminfadaeinejad.edu/the-fridge-that-watches-the-door-59179e3dd43e",
+   "date": "2026-11-04",
+   "topic": "projects",
+   "summary": "How we built an AI fridge assistant with one camera, one Gemini call per door cycle, and seven small agents that each do one job.",
+   "cover": "/assets/img/blog/fridge.jpg",
+   "links": [
+    [
+     "Video",
+     "https://youtu.be/aknCMnhWXZA"
+    ]
+   ]
+  },
+  {
+   "id": "rope-part-2",
+   "title": "RoPE Part 2: From 3D Video Grids to FLUX.2’s 4D Position IDs",
+   "url": "https://medium.com/@aminfadaeinejad.edu/22-rope-part-2-from-3d-video-grids-to-flux-2s-4d-position-ids-33b05b711554",
+   "date": "2026-10-12",
+   "topic": "foundations",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "rope-1d-2d",
+   "title": "Rotary Position Embedding from 1D to 2D: Derivation, Intuition, and PyTorch Code",
+   "url": "https://medium.com/@aminfadaeinejad.edu/21-rotary-position-embedding-from-1d-to-2d-derivation-intuition-and-pytorch-code-be76460daf06",
+   "date": "2026-10-10",
+   "topic": "foundations",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "transformers-module-by-module",
+   "title": "How Transformers Work: Building One Module at a Time",
+   "url": "https://medium.com/@aminfadaeinejad.edu/20-how-transformers-work-building-one-module-at-a-time-a1e96e3e801c",
+   "date": "2026-08-20",
+   "topic": "foundations",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "sam",
+   "title": "When to Use SAM, and When Not To",
+   "url": "https://medium.com/@aminfadaeinejad.edu/when-to-use-sam-and-when-not-to-14374cb9c401",
+   "date": "2026-08-08",
+   "topic": "vision",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "per-scene-vs-feed-forward",
+   "title": "Per-Scene Optimization vs. Feed-Forward Inference: Two Ways to Reconstruct a 3D Scene",
+   "url": "https://medium.com/@aminfadaeinejad.edu/18-per-scene-optimization-vs-feed-forward-inference-two-ways-to-reconstruct-a-3d-scene-c1c748f5590a",
+   "date": "2026-08-03",
+   "topic": "3d",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "kv-caching",
+   "title": "Unlocking Fast LLM Inference: A Deep Dive into KV Caching",
+   "url": "https://medium.com/@aminfadaeinejad.edu/17-unlocking-fast-llm-inference-a-deep-dive-into-kv-caching-648ea1674099",
+   "date": "2026-08-01",
+   "topic": "llm",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "v-jepa-2",
+   "title": "V-JEPA 2 in Practice: Loading, Feature Extraction, and Fine-Tuning the Encoder",
+   "url": "https://medium.com/@aminfadaeinejad.edu/16-v-jepa-2-in-practice-loading-feature-extraction-and-fine-tuning-the-encoder-85aafe60fb0a",
+   "date": "2026-07-28",
+   "topic": "vision",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "audio-llms",
+   "title": "Can a Language Model Hear? A Technical Tour of Audio & Music Understanding LLMs",
+   "url": "https://medium.com/@aminfadaeinejad.edu/15-can-a-language-model-hear-a-technical-tour-of-audio-music-understanding-llms-826fdd8a13c6",
+   "date": null,
+   "topic": "llm",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "dino",
+   "title": "Learning to See Without Labels: A Technical Tour of Meta's DINO, DINOv2, and DINOv3",
+   "url": "https://medium.com/@aminfadaeinejad.edu/learning-to-see-without-labels-a-technical-tour-of-metas-dino-dinov2-and-dinov3-d2d4b2a89504",
+   "date": null,
+   "topic": "vision",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "real-time-video-generation",
+   "title": "Real-Time Video Generation: How Distillation and Rolling Forcing Get Us to Interactive Frame Rates",
+   "url": "https://medium.com/@aminfadaeinejad.edu/real-time-video-generation-how-distillation-and-rolling-forcing-get-us-to-interactive-frame-rates-1c39f4c1774d",
+   "date": null,
+   "topic": "video",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "self-driving-stack",
+   "title": "The Self-Driving Car Stack: A Mental Model for Engineers New to Autonomy",
+   "url": "https://medium.com/@aminfadaeinejad.edu/the-self-driving-car-stack-a-mental-model-for-engineers-new-to-autonomy-4c779989d86f",
+   "date": null,
+   "topic": "autonomy",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "lora-llm",
+   "title": "Fine-Tuning an LLM with LoRA and QLoRA: A Hands-On Guide",
+   "url": "https://medium.com/@aminfadaeinejad.edu/fine-tuning-an-llm-with-lora-and-qlora-a-hands-on-guide-441ea09360c5",
+   "date": null,
+   "topic": "llm",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "lora-vlm",
+   "title": "Fine-Tuning a Vision-Language Model with LoRA and QLoRA: A Hands-On Guide",
+   "url": "https://medium.com/@aminfadaeinejad.edu/fine-tuning-a-vision-language-model-with-lora-and-qlora-a-hands-on-guide-3b22d090f425",
+   "date": null,
+   "topic": "llm",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "self-forcing",
+   "title": "From Teacher Forcing to Self-Forcing: A Tutorial on Autoregressive Video Generation",
+   "url": "https://medium.com/@aminfadaeinejad.edu/from-teacher-forcing-to-self-forcing-a-tutorial-on-autoregressive-video-generation-fb20b1ac72ad",
+   "date": null,
+   "topic": "video",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "dmd",
+   "title": "Distribution Matching Distillation: How a 50-Step Diffusion Model Becomes a 1-Step Generator",
+   "url": "https://medium.com/@aminfadaeinejad.edu/distribution-matching-distillation-how-a-50-step-diffusion-model-becomes-a-1-step-generator-6764f2505f73",
+   "date": null,
+   "topic": "video",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "jepa",
+   "title": "Understanding JEPA: From Latent Prediction to Video World Models",
+   "url": "https://medium.com/@aminfadaeinejad.edu/understanding-jepa-from-latent-prediction-to-video-world-models-08965d32a73c",
+   "date": null,
+   "topic": "autonomy",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "qwen3-vl",
+   "title": "Fine-Tuning Qwen3-VL: A Practical Guide for Vision-Language Model Adaptation",
+   "url": "https://medium.com/@aminfadaeinejad.edu/fine-tuning-qwen3-vl-a-practical-guide-for-vision-language-model-adaptation-d66d3f61e888",
+   "date": null,
+   "topic": "llm",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "memory-reduction",
+   "title": "Post-Training Memory Reduction Techniques for Model Inference",
+   "url": "https://medium.com/@aminfadaeinejad.edu/post-training-memory-reduction-techniques-for-model-inference-2ece8f0c7d87",
+   "date": null,
+   "topic": "foundations",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "world-models",
+   "title": "World Models in Deep Learning: A Technical Deep Dive",
+   "url": "https://medium.com/@aminfadaeinejad.edu/world-models-in-deep-learning-a-technical-deep-dive-5e159ac98a08",
+   "date": null,
+   "topic": "autonomy",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "vbench",
+   "title": "VBench: Why We Needed to Rethink How We Evaluate Video Generation",
+   "url": "https://medium.com/@aminfadaeinejad.edu/vbench-why-we-needed-to-rethink-how-we-evaluate-video-generation-bddb8350f897",
+   "date": null,
+   "topic": "video",
+   "summary": null,
+   "cover": null,
+   "links": []
+  },
+  {
+   "id": "vit-vs-cnn",
+   "title": "Vision Transformers vs CNNs: A Complete Technical Comparison",
+   "url": "https://medium.com/@aminfadaeinejad.edu/vision-transformers-vs-cnns-a-complete-technical-comparison-7563fa0d73d5",
+   "date": null,
+   "topic": "vision",
+   "summary": null,
+   "cover": null,
+   "links": []
+  }
+ ]
+}
